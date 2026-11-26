@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inverse-plasmon-problem"
+version = "0.1.0"
+description = "Plasmon problem definitions, experimental solvers, and distance datasets"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23", "torch>=2.0"]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.6"]
+analysis = ["scipy>=1.9", "scikit-learn>=1.2", "pandas>=1.5", "matplotlib>=3.6", "ipykernel>=6", "threadpoolctl>=3.1"]
+
+[project.scripts]
+plasmon-forward = "problems.plasmon.forward:main"
+plasmon-inverse = "solvers.staged_reconstruction:main"
+plasmon-distance-dataset = "explore.fastmap_distance.generate:main"
+plasmon-fastmap = "FastMapSolver.__main__:main"
+
+[tool.setuptools]
+py-modules = ["forward", "inverse"]
+
+[tool.setuptools.packages.find]
+include = ["problems*", "solvers*", "explore*", "FastMapSolver*", "runs"]
+
+[tool.setuptools.package-data]
+"explore.fastmap_distance" = ["README.md", "*.ipynb"]
+"FastMapSolver" = ["README.md", "*.ipynb"]
+"runs" = ["*.json", "README.md"]

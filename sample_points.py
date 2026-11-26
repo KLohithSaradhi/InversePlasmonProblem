@@ -25,7 +25,7 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 Point = Tuple[float, float]
 
 
-# These are the same practical defaults used by the repository's input.json.
+# These are the same practical defaults used by the forward run examples.
 # They make the generated file immediately consumable by forward.py.
 DEFAULT_FORWARD_INPUT = {
     "frequency_range": [0.1, 5.0],
@@ -310,7 +310,7 @@ def _argument_parser() -> argparse.ArgumentParser:
         metavar=("WIDTH", "HEIGHT"),
         default=(1.0, 1.0),
     )
-    parser.add_argument("--output", "-o", type=Path, default=Path("input.json"))
+    parser.add_argument("--output", "-o", type=Path, default=Path("runs/forward_generated.json"))
     return parser
 
 
@@ -326,6 +326,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         factor=args.factor,
     )
     payload = build_input(points, args.bounds)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
         json.dumps(payload, indent=2, allow_nan=False) + "\n", encoding="utf-8"
     )

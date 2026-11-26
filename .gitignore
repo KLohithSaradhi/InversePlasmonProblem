@@ -1,1 +1,5 @@
 results*
+__pycache__/
+explore/fastmap_distance/data/
+explore/fastmap_distance/analysis/
+outputs/
