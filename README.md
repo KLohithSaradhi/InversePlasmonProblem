@@ -16,38 +16,38 @@ forward response of the layout on the left.
 
 The shared forward calculation follows:
 
-$$
-\text{Positions}
-\longrightarrow (H,V)
-\longrightarrow \chi_0(\omega)
-\longrightarrow \varepsilon(\omega)
-\longrightarrow \operatorname{FirstEELS}(\omega).
-$$
+```math
+\text{Positions} \longrightarrow (H,V) \longrightarrow \chi_0(\omega) \longrightarrow \varepsilon(\omega) \longrightarrow \operatorname{FirstEELS}(\omega)
+```
 
-Here, $H$ is the Hamiltonian, $V$ the Coulomb interaction matrix, $\chi_0$ the
-non-interacting susceptibility, and $\varepsilon$ the dielectric matrix.
-FirstEELS is the largest modal value of $\operatorname{Im}[-1/\lambda(\omega)]$,
-where $\lambda$ ranges over the dielectric eigenvalues.
+Here, **H** is the Hamiltonian, **V** the Coulomb interaction matrix, **χ₀** the
+non-interacting susceptibility, and **ε** the dielectric matrix. FirstEELS is
+the largest modal loss, **Im(−1/λ)**, over the dielectric eigenvalues **λ**.
 
 ## How large is the search space?
 
-Including both boundaries, this grid has **21 × 21 = 441 sites**. For $N$
+Including both boundaries, this grid has **21 × 21 = 441 sites**. For **N**
 indistinguishable electrons occupying distinct sites, the number of layouts is
 
-$$
-\Omega(N)=\binom{441}{N}=\frac{441!}{N!\,(441-N)!}.
-$$
+```math
+\Omega(N) = \binom{441}{N} = \frac{441!}{N!\,(441-N)!}
+```
 
 | Electrons | Possible layouts on the same grid |
 | ---: | ---: |
-| **10** | **69,180,774,489,220,679,208** ≈ $6.918\times10^{19}$ |
-| 20 | $2.055\times10^{34}$ |
-| 30 | $2.960\times10^{46}$ |
+| **10** | **69,180,774,489,220,679,208** ≈ 6.918 × 10<sup>19</sup> |
+| 20 | 2.055 × 10<sup>34</sup> |
+| 30 | 2.960 × 10<sup>46</sup> |
 
-More generally, for a rectangular box with side lengths $L_x,L_y$ and spacing
-$h$, $M=(\lfloor L_x/h\rfloor+1)(\lfloor L_y/h\rfloor+1)$ and
-$\Omega(N)=\binom{M}{N}$. These counts treat rotated layouts as distinct site sets;
-permuting electron labels does not create a new layout.
+More generally, for a rectangular box with side lengths **Lₓ**, **Lᵧ** and grid
+spacing **h**:
+
+```math
+M = \left(\left\lfloor\frac{L_x}{h}\right\rfloor + 1\right) \left(\left\lfloor\frac{L_y}{h}\right\rfloor + 1\right), \qquad \Omega(N) = \binom{M}{N}
+```
+
+These counts treat rotated layouts as distinct site sets; permuting electron
+labels does not create a new layout.
 
 ## Why the inverse problem is not unique
 
@@ -148,6 +148,7 @@ verification are outside the search count.
 [Rotation and figure validation](docs/figures/validation.json)
 
 <!-- APPROVED_TARGET_RUNS_START -->
+
 ## Results across five approved targets
 
 These are the five reviewed 10-electron targets with at least three peaks. Each run uses bare-transition W1, 8 FastMap dimensions, a 4,096-candidate pool, 10 starts, 40 evaluations per round and a 2,000-evaluation budget (seed 43). The grid spacing is 0.05; spectra cover 0.1–5.0 with 1,001 samples and broadening 0.01.
