@@ -1,5 +1,45 @@
-results*
+# Local settings, credentials and machine-managed metadata directories.
+/.*/
+!/.github/
+.env
+.env.*
+!.env.example
+
+# Python bytecode, environments, build products and tool caches.
 __pycache__/
-explore/fastmap_distance/data/
-explore/fastmap_distance/analysis/
-outputs/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Notebook checkpoints.
+.ipynb_checkpoints/
+
+# Generated experiment outputs, datasets and analysis caches.
+/outputs/
+/results/
+/results*
+/explore.png
+/explore/fastmap_distance/data/
+/explore/fastmap_distance/analysis/
+/study/data/
+/study/outputs/
+/study/analysis/
+
+# Runtime logs and temporary files.
+*.log
+*.pid
+*.tmp
+*.tmp.npz
+*.sqlite3-wal
+*.sqlite3-shm
+.DS_Store
+Thumbs.db

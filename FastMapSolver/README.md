@@ -121,6 +121,21 @@ of objective evaluations. Gaussian `initial_sigma`, `sigma_scale`, and
 
 ## Distance
 
+The scalar objective is selectable independently of embedding distance. Set
+`problem.objective` to `{"type": "peaks"}` for one-to-one peak matching with
+missing/extra peak penalties. Full-spectrum MSE is then logged for analysis and
+has zero optimization weight. See the [peak-objective guide](../explore/fastmap_distance/PEAK_OBJECTIVE.md)
+and [executed rerun](../explore/fastmap_distance/PEAK_RESULTS.md). Omitting this
+setting preserves legacy MSE runs.
+
+Frequency-distribution descriptors are also available through `solver.distance`:
+`{"type": "casida"}`, `{"type": "compressed_casida", "bins": 3}`,
+`{"type": "fsum"}`, `{"type": "bare_transitions"}`, and
+`{"type": "coulomb_eigenvalues"}`. They use normalized 1D Wasserstein
+distance and the actual forward-model occupations. See the
+[descriptor experiment guide](../explore/fastmap_distance/DESCRIPTORS.md)
+for assumptions, numerical-failure handling, timing logs, and the approved pilot.
+
 Choose a distance with `solver.distance`. Omitting this field preserves the
 original susceptibility distance. Both modes cache signatures by canonical
 occupied-site IDs and report signature costs separately from objective costs.
@@ -235,6 +250,13 @@ Generate children by occupancy-preserving moves:
    occasionally move several electrons to change configurations more substantially.
 3. **Fresh sample:** reserve some children for independent uniform configurations
    to reduce dependence on the first population and its elites.
+4. **Central half swap (optional):** choose one axis uniformly and exchange the
+   two spatial halves of the same parent, keeping the order within each half.
+   In 2D this exchanges left/right or bottom/top blocks; it does not reflect
+   either block. A central grid row/column stays fixed when the axis has an odd
+   number of sites. Thus the current 21-site axis maps indices 0–9 to 11–20
+   and vice versa, leaving index 10 fixed (for example x=0.10 becomes 0.65).
+   This discrete convention is a collision-free, reversible permutation.
 
 The default proposal probabilities are **70% local**, **20% relocation**, and
 **10% restart**. Relocations uniformly choose between one and
@@ -244,6 +266,29 @@ relocations may happen to land nearby. Local hops are selected uniformly among
 legal axial occupied-to-empty edges; diagonal moves and periodic wrapping are
 not used. These are heuristic optimization proposals, not a physical equilibrium
 sampler or tuned optimal settings.
+
+Set `sampling.half_swap_probability` to enable central half swaps (default 0).
+All four probabilities must sum to one. For example, to allocate 20% to swaps
+while retaining a 5:3:2 ratio among the other moves:
+
+```json
+"sampling": {
+  "local_probability": 0.4,
+  "relocation_probability": 0.24,
+  "restart_probability": 0.16,
+  "half_swap_probability": 0.2,
+  "max_relocated_electrons": 3,
+  "attempts_per_child": 100
+}
+```
+
+Only axes with a grid-aligned upper bound and at least two sites are eligible,
+so both blocks lie symmetrically about the physical box centre. Enabling swaps
+without an eligible axis raises an error. Each parent supplies at most one
+direct swap child per eligible axis; unchanged layouts and previously generated
+children are rejected by the usual global deduplication. Accepted swaps log
+their parent and `half_swap_axis_0`, `half_swap_axis_1`, etc., in the ordinary
+sampling diagnostics. Disabling swaps preserves the original seeded sampler.
 
 `MixedGridSampler` excludes all previously generated canonical occupancies before
 paying for susceptibility or spectrum calculations. This includes relabelings
@@ -263,6 +308,21 @@ configuration, evaluated once. Tiny initial spaces shrink the initial pool.
 
 Caching objective values must remain enabled. Neither a new configuration nor
 an objective evaluation is created for an old occupancy under a new label.
+
+An experimental alternative generates targets in the fitted FastMap space and
+decodes them with position gradients. Enable it alongside uniform
+`"distance": {"type": "bare_transitions"}` by adding to `solver`:
+
+```json
+"mutation": {"type": "embedding_decoder", "objective": "projection"}
+```
+
+`objective: "anchor_distances"` selects the FMED paper's reference-distance
+objective instead. Both modes use descriptor calculations during decoding, then
+assign distinct grid sites and repair legal moves. The full spectrum is used
+only by the outer objective. This prototype requires SciPy (included in the
+`peaks` extra), supports at most 30 electrons, and remains opt-in. See the
+[decoder design and pilot](../explore/fastmap_distance/EMBEDDING_DECODER.md).
 
 ## Global best retention
 

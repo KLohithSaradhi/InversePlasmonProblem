@@ -1,0 +1,44 @@
+{
+  "study": {
+    "type": "displacements",
+    "n_points": 10,
+    "bounds": [
+      1.0,
+      1.0
+    ],
+    "grid_spacing": 0.05,
+    "seed": 42,
+    "electron_index": null,
+    "steps": [
+      1,
+      2,
+      3
+    ],
+    "frequency_range": [
+      0.1,
+      30.0
+    ],
+    "frequency_count": 6001,
+    "torch_threads": 1,
+    "physical": {
+      "q": 1.0,
+      "electron_charge": 1.0,
+      "epsilon_b": 2.0,
+      "u0": 1.0,
+      "gamma": 0.01,
+      "fermi_level": 0.0,
+      "boltzmann_constant": 8.617333262e-05,
+      "temperature": 300.0
+    },
+    "peak_objective": {
+      "type": "peaks",
+      "prominence_fraction": 0.05,
+      "frequency_weight": 4.0,
+      "height_weight": 0.2,
+      "width_weight": 0.05,
+      "missing_penalty": 1.0,
+      "extra_penalty": 0.25,
+      "frequency_tolerance": 0.02
+    }
+  }
+}

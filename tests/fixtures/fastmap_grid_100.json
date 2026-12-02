@@ -1,0 +1,62 @@
+{
+  "torch_threads": 1,
+  "problem": {
+    "n_points": 100,
+    "n_dimensions": 2,
+    "bounds": [
+      1.0,
+      1.0
+    ],
+    "grid_spacing": 0.05,
+    "frequency_range": [
+      0.1,
+      5.0
+    ],
+    "frequency_resolution": 100,
+    "physical": {
+      "q": 1.0,
+      "electron_charge": 1.0,
+      "epsilon_b": 2.0,
+      "u0": 1.0,
+      "gamma": 0.01,
+      "fermi_level": 0.0,
+      "boltzmann_constant": 8.617333262e-05,
+      "temperature": 300.0
+    }
+  },
+  "solver": {
+    "pool_size": 32,
+    "run": {
+      "seed": 42,
+      "evaluation_budget": 40,
+      "cache_objectives": true
+    },
+    "embedding": {
+      "dimensions": 3,
+      "pivot_iterations": 10,
+      "threshold": 0.0
+    },
+    "search": {
+      "num_starts": 4,
+      "round_evaluation_budget": 8,
+      "embedding_mode": "refit",
+      "pool_update": "retain_elites",
+      "elite_count": 0.5,
+      "temperature": 1.0,
+      "method": "k_neighbors",
+      "k": 8,
+      "neighbor_attempts": 3,
+      "max_neighbors": 150,
+      "max_moves_per_start": 100,
+      "retain_global_best": true
+    },
+    "sampling": {
+      "local_probability": 0.7,
+      "relocation_probability": 0.2,
+      "restart_probability": 0.1,
+      "max_relocated_electrons": 3,
+      "attempts_per_child": 100
+    }
+  },
+  "target_seed": 123
+}

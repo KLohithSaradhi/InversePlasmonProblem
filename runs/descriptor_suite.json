@@ -1,0 +1,23 @@
+{
+  "seed": 20261126,
+  "runtime_cap_seconds": 7200,
+  "final_validation_frequency_count": 48001,
+  "offline": {
+    "dataset": "explore/fastmap_distance/data/grid_10_points_1000",
+    "heldout_fraction": 0.2,
+    "development_pairs": 20000,
+    "bootstrap_repetitions": 100,
+    "validation_configurations": 50,
+    "validation_frequency_range": [0.1, 30.0],
+    "validation_frequency_count": 6001
+  },
+  "optimization": {
+    "base_config": "runs/fastmap_extended_susceptibility.json",
+    "seeds": [42, 43, 44],
+    "evaluation_budget": 128,
+    "pool_size": 32,
+    "num_starts": 4,
+    "k": 8,
+    "round_evaluation_budget": 32
+  }
+}

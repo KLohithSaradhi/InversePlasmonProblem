@@ -5,6 +5,7 @@ import csv
 from datetime import datetime, timezone
 import hashlib
 import importlib.metadata
+import importlib.util
 import json
 from pathlib import Path
 import platform
@@ -71,6 +72,8 @@ def _provenance():
         "device": "cpu", "precision": "float64/complex128", "repository": str(root),
         "git_commit": git("rev-parse", "HEAD"), "git_status": git("status", "--porcelain"),
         "source_sha256": sources,
+        "analysis_versions": {name: importlib.metadata.version(name) for name in ("scipy", "pandas")
+                              if importlib.util.find_spec(name) is not None},
     }
 
 
@@ -124,7 +127,8 @@ def execute_run(config_file, *, output_dir=None, outputs_root="outputs", name=No
                         events.flush()
                         evaluations_written += 1
                         message(f"evaluation={row['evaluation']} round={row['round']} "
-                                f"loss={row['loss']:.10g} best={row['best_objective']:.10g}")
+                                f"loss={row['loss']:.10g} best={row['best_objective']:.10g}" +
+                                (f" analysis_MSE={row['spectrum_mse']:.10g}" if "spectrum_mse" in row else ""))
 
                     result = run_experiment(config, fastmap_source=fastmap_source, evaluation_callback=on_evaluation)
                 _write_json(output / "results.json", result)
@@ -134,8 +138,10 @@ def execute_run(config_file, *, output_dir=None, outputs_root="outputs", name=No
                 }
                 _write_json(output / "resolved_config.json", resolved)
                 fields = ["evaluation", "candidate_index", "loss", "best_objective", "round", "phase"]
+                for row in result["diagnostics"]["evaluation_history"]:
+                    fields.extend(key for key, value in row.items() if key not in fields and not isinstance(value, (dict, list)))
                 with (output / "loss_history.csv").open("x", newline="", encoding="utf-8") as stream:
-                    writer = csv.DictWriter(stream, fieldnames=fields)
+                    writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
                     writer.writeheader()
                     writer.writerows(result["diagnostics"]["evaluation_history"])
                 if make_plot:
@@ -143,12 +149,23 @@ def execute_run(config_file, *, output_dir=None, outputs_root="outputs", name=No
                     plot_result(result, output / "summary.png")
                 distance_stats = (result["diagnostics"].get("distance") or
                                   result["diagnostics"].get("susceptibility_distance"))
+                _write_json(output / "timing_samples.json", {
+                    "objective_seconds": result["diagnostics"].get("objective_timing_seconds", []),
+                    "signature_samples": distance_stats.get("signature_timing_samples", []),
+                    "distance_samples_first_256_seconds": distance_stats.get("distance_timing_samples_first_256_seconds", []),
+                    "distance_calls": distance_stats.get("distance_calls", 0),
+                    "distance_total_seconds": distance_stats.get("distance_seconds", 0),
+                    "phases_seconds": result["timing_seconds"],
+                    "note": "Monotonic wall time; phase totals include nested operations and must not be added together.",
+                })
                 metadata.update(
                     status="complete", stop_reason=result["stop_reason"],
                     objective_evaluations=result["objective_evaluations"],
                     signature_evaluations=distance_stats["signature_evaluations"],
                     distance=distance_stats,
                     best_objective=result["best_objective"], spectrum_rmse=result["spectrum_rmse"],
+                    objective=result.get("objective", {"type": "mse"}),
+                    spectrum_mse=result.get("spectrum_mse", result["spectrum_rmse"]**2),
                     effective_settings=result["effective_settings"],
                     timing_seconds=result["timing_seconds"],
                     external_fastmap_module=result["diagnostics"]["external_fastmap_module"],
@@ -156,11 +173,12 @@ def execute_run(config_file, *, output_dir=None, outputs_root="outputs", name=No
                 external = Path(result["diagnostics"]["external_fastmap_module"]).parent
                 metadata["external_source_sha256"] = {
                     str(path.relative_to(external)): hashlib.sha256(path.read_bytes()).hexdigest()
-                    for path in sorted(external.rglob("*.py"))
+                    for path in ([Path(result["diagnostics"]["external_fastmap_module"])] if Path(result["diagnostics"]["external_fastmap_module"]).name == "fastmap.py" else sorted(external.rglob("*.py")))
                 }
                 message(f"Distance settings: {json.dumps(result['effective_settings'].get('distance', {}), sort_keys=True)}")
                 message(f"Signature work: {json.dumps(distance_stats, sort_keys=True)}")
-                message(f"COMPLETE stop_reason={result['stop_reason']} RMSE={result['spectrum_rmse']:.8g}")
+                message(f"COMPLETE stop_reason={result['stop_reason']} objective={result['best_objective']:.8g} "
+                        f"analysis_RMSE={result['spectrum_rmse']:.8g}")
             except BaseException as exc:
                 metadata.update(status="interrupted" if isinstance(exc, KeyboardInterrupt) else "failed",
                                 error_type=type(exc).__name__, error=str(exc))

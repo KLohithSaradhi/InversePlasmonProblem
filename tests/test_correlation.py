@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 from sklearn.cross_decomposition import CCA
 
-from explore.fastmap_distance.correlation import (
+from study.correlation import (
     FeatureProjector, LinearCCA, column_correlations, fit_cca,
     matrix_features, permutation_null,
 )

@@ -4,10 +4,10 @@ import unittest
 
 import numpy as np
 
-from FastMapSolver.checkpoint import ForwardCheckpoint, checkpoint_forward_calls
-from FastMapSolver import create_optimizer
+from checkpoint import ForwardCheckpoint, checkpoint_forward_calls
+from optimizer import create_optimizer
 from tests.test_fastmap_sampling import problem
-from problems.plasmon.problem import PlasmonProblem
+from problem import PlasmonProblem
 
 
 class ForwardCheckpointTests(unittest.TestCase):

@@ -50,7 +50,8 @@ def run_experiment(config, *, fastmap_source=None, evaluation_callback=None):
         started = time.perf_counter()
         best_spectrum = problem.spectrum(result.best_candidate)
         verification_seconds = time.perf_counter() - started
-        verified_loss = float(np.mean((best_spectrum - np.asarray(target)) ** 2))
+        verified_metrics = problem.score_spectrum(best_spectrum)
+        verified_loss = verified_metrics["objective"]
         if not math.isclose(verified_loss, result.best_objective, rel_tol=1e-9, abs_tol=1e-12):
             raise RuntimeError("final forward verification disagrees with reported objective")
         return {
@@ -60,7 +61,9 @@ def run_experiment(config, *, fastmap_source=None, evaluation_callback=None):
             "best_positions": result.best_candidate.reshape(problem.n_dimensions, problem.n_points).tolist(),
             "best_spectrum": best_spectrum.tolist(), "target_spectrum": list(target),
             "target_positions": target_positions.tolist() if synthetic else None,
-            "best_objective": verified_loss, "spectrum_rmse": math.sqrt(verified_loss),
+            "objective": problem.objective_settings(), "objective_metrics": verified_metrics,
+            "best_objective": verified_loss, "spectrum_mse": verified_metrics["spectrum_mse"],
+            "spectrum_rmse": verified_metrics["spectrum_rmse"],
             "best_objective_history": result.best_objective_history,
             "objective_loss_history": result.diagnostics["objective_loss_history"],
             "objective_evaluations": result.evaluations,

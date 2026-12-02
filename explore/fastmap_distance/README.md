@@ -1,5 +1,54 @@
 # FastMap distance exploration
 
+The [embedding-space mutation pilot](EMBEDDING_DECODER.md) uses a differentiable
+bare-transition calculation to decode proposed FastMap points into legal grid
+layouts. It compares the paper's reference-distance decoder, a direct fitted-
+projection decoder, and the existing mixed mutation policy.
+The [completed results](EMBEDDING_DECODER_RESULTS.md) include all 18 trials,
+decoding fidelity, grid-repair effects, timings, paired plots and full audits.
+
+The [paired distance/dimension comparison](DISTANCE_DIMENSION_COMPARISON.md)
+gives susceptibility Frobenius and bare-transition Wasserstein-1 the same targets,
+initial pools, seeds, dimensions, mutation settings and wall-time budgets.
+The [completed48-trial results](DISTANCE_DIMENSION_RESULTS.md) include paired
+comparisons, fixed-count checks, actual embedding diagnostics and every run plot.
+
+The [dimension study](DIMENSION_RESULTS.md) measures how much susceptibility
+distance FastMap preserves as its dimension count increases, with elbow plots,
+held-out reconstruction, a PCA reference and mutation-pool diagnostics.
+The [controlled optimization comparison](DIMENSION_OPTIMIZATION.md) tests whether
+higher dimension counts improve the search while keeping mutation and the true
+peak objective fixed. The [completed results](DIMENSION_OPTIMIZATION_RESULTS.md)
+include all 24 trials, paired comparisons and every run plot.
+
+The [RPA descriptor study](DESCRIPTORS.md) adds Casida, compressed Casida,
+f-sum, bare-transition, and Coulomb-eigenvalue Wasserstein distances, with a
+bounded reproducible benchmark, timing logs, checkpoints, and result reports.
+The [executed pilot results](DESCRIPTOR_RESULTS.md) include the measured
+accuracy/runtime trade-off, numerical failures, and fine-grid verification.
+The [peak-objective rerun](PEAK_RESULTS.md) optimizes peak assignment and logs
+the original spectrum MSE only for analysis; [objective details](PEAK_OBJECTIVE.md)
+describe scoring, diagnostics, configuration and recovery.
+The [algorithm sweep](ALGORITHM_SWEEP.md) holds susceptibility distance and peak
+loss fixed while comparing search/embedding/sampling configurations, followed
+by confirmation on fresh seeds. It preserves all MSE diagnostics and timing logs.
+The [algorithm results](ALGORITHM_RESULTS.md) compare the paired seeds and link
+the plots, exact configs, timing records and artifact audits.
+The [100-electron repeat](ALGORITHM_100.md) uses the same 42-run design with a
+frozen runtime, bounded spectrum memory, and durable stop/resume support.
+That sweep was stopped at the user's request. Its replacement,
+[one run using the 10-electron winner](ALGORITHM_100_SINGLE.md) and the
+[paired-response forward backend](ALGORITHM_100_PAIRED.md), is also paused
+at the user's request.
+
+The [gradient-ranked move pilot](GRADIENT_PILOT.md) compares ordinary FastMap
+with random and gradient-ranked legal grid hops at equal wall time, on 10 and
+20 electrons. The differentiable proxy ranks proposals; only the true peak
+objective selects incumbents. All full spectra, passive MSE diagnostics,
+gradients, proposals and timings are archived.
+The [pilot results](GRADIENT_RESULTS.md) contain all 18 completed trials, paired
+comparisons, proxy-alignment diagnostics and links to every plot.
+
 This directory contains the generation code, settings, reader, and generated
 data for studying which inexpensive distances track differences in plasmon
 spectra. The [correlation notebook](matrix_spectrum_correlations.ipynb) analyzes

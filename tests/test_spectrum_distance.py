@@ -7,20 +7,20 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-from FastMapSolver import DownsampledSpectrumDistance, SusceptibilityDistance
-from FastMapSolver import distance as distance_module
-from FastMapSolver.distance import make_distance
-from FastMapSolver.optimizer import _load_fastmap
-from problems.plasmon import forward as forward_module
-from problems.plasmon import problem as problem_module
-from problems.plasmon.problem import PlasmonProblem
+from distances import DownsampledSpectrumDistance, SusceptibilityDistance
+import distances as distance_module
+from distances import make_distance
+from optimizer import _load_fastmap
+import forward as forward_module
+import problem as problem_module
+from problem import PlasmonProblem
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def example_problem(frequencies=None):
-    config = json.loads((ROOT / "runs/distance_dataset.json").read_text())["problem"]
+    config = json.loads((ROOT / "tests/fixtures/distance_dataset.json").read_text())["problem"]
     config["n_points"] = 3
     if frequencies is not None:
         config.pop("frequency_range")
@@ -126,9 +126,9 @@ class SpectrumDistanceIntegrationTests(unittest.TestCase):
             raise unittest.SkipTest(str(exc))
 
     def test_objective_remains_full_spectrum_and_effective_settings_are_recorded(self):
-        from FastMapSolver.__main__ import run_experiment
+        from tests.helpers import run_experiment
 
-        config = json.loads((ROOT / "runs/fastmap_downsampled_smoke.json").read_text())
+        config = json.loads((ROOT / "tests/fixtures/fastmap_downsampled_smoke.json").read_text())
         config["problem"]["n_points"] = 3
         config.pop("target_positions")
         config["target_seed"] = 12

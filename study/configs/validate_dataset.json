@@ -1,0 +1,7 @@
+{
+  "study": {
+    "type": "validate_dataset",
+    "dataset": "../../outputs/distance_dataset",
+    "recompute": 3
+  }
+}

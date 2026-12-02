@@ -1,0 +1,15 @@
+{
+  "base_config": "runs/algorithm_sweep_base.json",
+  "reference_cases_directory": "outputs/gradient_pilot_20261128/cases",
+  "counts": [10, 20],
+  "dimensions": [3, 8, 12, 16],
+  "seeds": [42, 43, 44],
+  "seconds_per_trial": 180,
+  "true_frequency_count": 6001,
+  "warm_start_evaluations": 0,
+  "screening_run_seed": 20261128,
+  "torch_threads": 1,
+  "selection": "true peak loss only; full-spectrum MSE is analysis-only",
+  "primary_reporting_metric": "strict peak recall within 0.02 at the peak-loss-selected incumbent",
+  "comparison": "ordinary FastMap; only embedding dimensions vary; equal wall time, identical initial pools per N/seed, unchanged mutation mechanics and probabilities"
+}

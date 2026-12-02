@@ -1,0 +1,28 @@
+{
+  "study": {
+    "type": "embedding_dimensions",
+    "base_config": "../../configs/smoke_fastmap.json",
+    "counts": [
+      3
+    ],
+    "sample_seed": 42,
+    "pivot_seeds": [
+      42
+    ],
+    "training_samples": 8,
+    "heldout_samples": 4,
+    "max_dimensions": 4,
+    "pool_size": 8,
+    "pool_repeats": 1,
+    "neighbors": 2,
+    "pivot_iterations": 3,
+    "threshold": 0.0,
+    "distance": {
+      "type": "susceptibility",
+      "frequency": 0.1
+    },
+    "cohorts": [
+      "uniform"
+    ]
+  }
+}

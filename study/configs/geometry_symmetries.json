@@ -1,0 +1,13 @@
+{
+  "study": {
+    "type": "geometry",
+    "seed": 437685,
+    "n_points": 10,
+    "frequency_range": [
+      0.1,
+      30.0
+    ],
+    "frequency_count": 6001,
+    "max_refinements": 3
+  }
+}

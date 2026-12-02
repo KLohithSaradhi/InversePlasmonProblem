@@ -1,0 +1,16 @@
+{
+  "base_config": "runs/algorithm_sweep_base.json",
+  "pilot_output": "outputs/gradient_pilot_20261128",
+  "counts": [10, 20],
+  "sample_seed": 20261129,
+  "pivot_seeds": [42, 43, 44, 45, 46],
+  "training_samples": 256,
+  "heldout_samples": 128,
+  "max_dimensions": 64,
+  "pool_size": 32,
+  "pool_repeats": 5,
+  "neighbors": 8,
+  "pivot_iterations": 10,
+  "threshold": 0.0,
+  "distance": {"type": "susceptibility", "frequency": 0.1}
+}

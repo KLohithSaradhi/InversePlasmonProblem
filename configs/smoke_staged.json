@@ -1,0 +1,63 @@
+{
+  "problem": {
+    "n_points": 3,
+    "n_dimensions": 2,
+    "bounds": [
+      1.0,
+      1.0
+    ],
+    "frequency_range": [
+      0.1,
+      6.0
+    ],
+    "frequency_resolution": 5,
+    "physical": {
+      "q": 1.0,
+      "electron_charge": 1.0,
+      "epsilon_b": 2.0,
+      "u0": 1.0,
+      "gamma": 0.1,
+      "fermi_level": 0.0,
+      "boltzmann_constant": 8.617333262e-05,
+      "temperature": 300.0
+    },
+    "grid_spacing": null,
+    "objective": {
+      "type": "mse"
+    },
+    "spectrum_backend": "reference"
+  },
+  "solver": {
+    "type": "staged_reconstruction",
+    "settings": {
+      "inner_steps": 1,
+      "learning_rate": 0.01,
+      "delta_divisor": 100.0,
+      "proximity_weight": 0.0001,
+      "spectrum_rmse_tolerance": 1e-05,
+      "backtracking_steps": 1,
+      "gradient_clip": 10.0
+    }
+  },
+  "run": {
+    "seeds": [
+      7
+    ],
+    "iteration_budget": 1,
+    "workers": 1,
+    "threads": 1,
+    "wall_time_limit_seconds": null
+  },
+  "target_positions": [
+    [
+      0.1,
+      0.8,
+      0.45
+    ],
+    [
+      0.1,
+      0.15,
+      0.85
+    ]
+  ]
+}

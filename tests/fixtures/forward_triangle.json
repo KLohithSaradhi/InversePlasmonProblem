@@ -1,0 +1,15 @@
+{
+  "positions": [
+    [0.0, 1.0, 0.5],
+    [0.0, 0.0, 0.8660254038]
+  ],
+  "frequencies": [0.1, 0.5, 1.0, 2.0],
+  "q": 1.0,
+  "electron_charge": 1.0,
+  "epsilon_b": 2.0,
+  "u0": 1.0,
+  "gamma": 0.01,
+  "fermi_level": 0.0,
+  "boltzmann_constant": 8.617333262e-5,
+  "temperature": 300.0
+}

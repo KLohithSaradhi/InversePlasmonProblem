@@ -8,10 +8,10 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-from explore.fastmap_distance.dataset import ConfigurationDataset, estimate_storage, generate_dataset
-from explore.fastmap_distance.validate import validate_dataset
-from problems.plasmon.problem import PlasmonProblem
-from solvers import get_solver
+from study.dataset import ConfigurationDataset, estimate_storage, generate_dataset
+from study.dataset_validation import validate_dataset
+from problem import PlasmonProblem
+from solver_types import get_solver
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class DatasetTests(unittest.TestCase):
     def setUp(self):
-        self.config = json.loads((ROOT / "runs/distance_dataset.json").read_text())
+        self.config = json.loads((ROOT / "tests/fixtures/distance_dataset.json").read_text())
         self.config["n_configurations"] = 4
         self.config["problem"].update(n_points=4, frequencies=[0.2, 0.7, 1.5])
         self.config["problem"].pop("frequency_range")
@@ -93,7 +93,7 @@ class DatasetTests(unittest.TestCase):
             changed["problem"]["grid_spacing"] = 0.1
             with self.assertRaisesRegex(ValueError, "changed"):
                 generate_dataset(changed, path, resume=True, progress=None)
-            with patch("explore.fastmap_distance.dataset._source_hash", return_value="changed"):
+            with patch("study.dataset._source_hash", return_value="changed"):
                 with self.assertRaisesRegex(ValueError, "changed"):
                     generate_dataset(self.config, path, resume=True, progress=None)
 

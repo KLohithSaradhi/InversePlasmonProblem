@@ -3,8 +3,8 @@ import unittest
 
 import numpy as np
 
-from FastMapSolver import create_optimizer
-from FastMapSolver.optimizer import _load_fastmap
+from optimizer import create_optimizer
+from optimizer import _load_fastmap
 from tests.test_fastmap_sampling import problem
 
 

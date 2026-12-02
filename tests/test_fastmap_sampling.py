@@ -4,16 +4,17 @@ import unittest
 
 import numpy as np
 
-from FastMapSolver import GridSamplingConfig, MixedGridSampler, create_optimizer
-from FastMapSolver.optimizer import _load_fastmap
-from problems.plasmon.problem import PlasmonProblem
+from mutations import GridSamplingConfig, MixedGridSampler
+from optimizer import create_optimizer
+from optimizer import _load_fastmap
+from problem import PlasmonProblem
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def problem(n_points=3, bounds=(0.4, 0.4), spacing=0.1):
-    config = json.loads((ROOT / "runs/distance_dataset.json").read_text())["problem"]
+    config = json.loads((ROOT / "tests/fixtures/distance_dataset.json").read_text())["problem"]
     config.update(n_points=n_points, n_dimensions=len(bounds), bounds=bounds, grid_spacing=spacing,
                   frequencies=[0.2, 0.8, 1.4])
     config.pop("frequency_range")
@@ -68,6 +69,80 @@ class GridSamplingTests(unittest.TestCase):
         self.assertEqual(batch.parent_indices, [None] * 10)
         self.assertEqual(set(batch.operators), {"restart"})
 
+    def test_half_swap_translates_blocks_preserves_centre_and_is_reversible(self):
+        sampler = MixedGridSampler(problem(n_points=4))
+        parent = (0, 7, 14, 24)  # (0,0), (1,2), (2,4), (4,4) on a 5x5 grid.
+        self.assertEqual(sampler.swap_halves(parent, 0), (9, 14, 15, 22))
+        self.assertEqual(sampler.swap_halves(parent, 1), (3, 7, 11, 21))
+        for axis in (0, 1):
+            child = sampler.swap_halves(parent, axis)
+            self.assertEqual(sampler.swap_halves(child, axis), parent)
+            self.assertEqual(sampler.codec.encode(sampler.codec.decode(child)), child)
+        # This is a block exchange, not reflection: x=0 goes to .3, not .4.
+        one = MixedGridSampler(problem(n_points=1))
+        self.assertEqual(one.swap_halves((0,), 0), (15,))
+
+    def test_half_swap_on_even_axes_and_current_21_by_21_grid(self):
+        even = MixedGridSampler(problem(n_points=2, bounds=(.3, .1)))
+        self.assertEqual(even.codec.problem.grid_shape, (4, 2))
+        self.assertEqual(even.swap_halves((0, 7), 0), (3, 4))
+        self.assertEqual(even.swap_halves((0, 7), 1), (1, 6))
+        current = MixedGridSampler(problem(n_points=3, bounds=(1., 1.), spacing=.05))
+        parent = current.codec.encode([[0., .5, 1.], [.1, .2, .3]])
+        expected = current.codec.encode([[.55, .5, .45], [.1, .2, .3]])
+        self.assertEqual(current.swap_halves(parent, 0), expected)
+        self.assertEqual(current.swap_halves(expected, 0), parent)
+
+    def test_half_swap_only_logs_axes_parent_and_duplicate_rejection(self):
+        config = GridSamplingConfig(local_probability=0, relocation_probability=0,
+            restart_probability=0, half_swap_probability=1, attempts_per_child=10)
+        a = MixedGridSampler(problem(), config=config, seed=9)
+        b = MixedGridSampler(problem(), config=config, seed=9)
+        parent = (0, 7, 14)
+        batch = a.children([parent], 3)
+        self.assertEqual(batch.sites, b.children([parent], 3).sites)
+        self.assertEqual(len(batch.sites), 2)  # Only one swap per axis from this parent.
+        self.assertEqual(set(batch.operators), {'half_swap_axis_0', 'half_swap_axis_1'})
+        self.assertEqual(batch.parent_indices, [0, 0])
+        self.assertEqual(batch.stop_reason, 'sampling_attempt_limit')
+        self.assertEqual(batch.duplicate_rejections, batch.attempts - 2)
+        self.assertEqual(sum(batch.diagnostics()['operator_counts'].values()), 2)
+        # A layout invariant under a swap is rejected as an already-seen parent.
+        one = MixedGridSampler(problem(n_points=1), config=config)
+        unchanged = one.children([(12,)], 1)
+        self.assertEqual(unchanged.sites, [])
+        self.assertEqual(unchanged.duplicate_rejections, unchanged.attempts)
+
+    def test_half_swaps_integrate_with_the_original_mixture(self):
+        config = GridSamplingConfig(local_probability=.4, relocation_probability=.24,
+            restart_probability=.16, half_swap_probability=.2)
+        a = MixedGridSampler(problem(), config=config, seed=17)
+        b = MixedGridSampler(problem(), config=config, seed=17)
+        parents = a.initial_pool(12).sites
+        self.assertEqual(parents, b.initial_pool(12).sites)
+        batch, repeated = a.children(parents, 60), b.children(parents, 60)
+        self.assertEqual(batch.sites, repeated.sites)
+        self.assertEqual(batch.operators, repeated.operators)
+        self.assertEqual(len(set(parents + batch.sites)), 72)
+        self.assertEqual(set(batch.operators),
+            {'local', 'relocation', 'restart', 'half_swap_axis_0', 'half_swap_axis_1'})
+        for child, operator, parent in zip(batch.sites, batch.operators, batch.parent_indices):
+            if operator.startswith('half_swap_axis_'):
+                self.assertEqual(child, a.swap_halves(parents[parent], int(operator.rsplit('_', 1)[1])))
+
+    def test_half_swap_requires_a_symmetric_nontrivial_grid_axis(self):
+        config = GridSamplingConfig(local_probability=0, relocation_probability=0,
+            restart_probability=0, half_swap_probability=1)
+        for bounds in ((.25,), (.01,)):
+            with self.assertRaisesRegex(ValueError, 'grid-aligned'):
+                MixedGridSampler(problem(n_points=1, bounds=bounds), config=config)
+        # A rectangular box can still use its one symmetric grid axis.
+        sampler = MixedGridSampler(problem(n_points=1, bounds=(.25, .4)), config=config)
+        self.assertEqual(sampler.children([(0,)], 1).operators, ['half_swap_axis_1'])
+        for axis in (-1, 2, True, 1.5):
+            with self.assertRaises(ValueError):
+                sampler.swap_halves((0,), axis)
+
     def test_small_space_and_full_occupancy_terminate(self):
         sampler = MixedGridSampler(problem(n_points=2, bounds=(0.3,)))
         initial = sampler.initial_pool(10)
@@ -91,7 +166,9 @@ class GridSamplingTests(unittest.TestCase):
         self.assertEqual(batch.stop_reason, "sampling_attempt_limit")
 
     def test_invalid_settings_and_parent_weights(self):
-        for config in ({"local_probability": -1}, {"restart_probability": 0.5}, {"max_relocated_electrons": 0}):
+        for config in ({"local_probability": -1}, {"restart_probability": 0.5}, {"max_relocated_electrons": 0},
+                       {"half_swap_probability": -0.1}, {"half_swap_probability": float('nan')},
+                       {"half_swap_probability": True}, {"half_swap_probability": .2}):
             with self.assertRaises(ValueError):
                 GridSamplingConfig(**config)
         sampler = MixedGridSampler(problem())
@@ -145,6 +222,26 @@ class GridOptimizerTests(unittest.TestCase):
                     self.assertEqual(sum(row["grid_sampling"]["operator_counts"].values()), len(row["child_indices"]))
                     self.assertIsNone(row["sampling_sigma"])
 
+    def test_optimizer_generates_and_logs_half_swap_children(self):
+        variant = json.loads((ROOT / 'tests/fixtures/fastmap_freq5_starts10_halfswap.json').read_text())
+        optimizer = create_optimizer(problem(), pool_size=12, sampling=variant['solver']['sampling'],
+            run={'seed': 4, 'evaluation_budget': 36},
+            search={'num_starts': 3, 'round_evaluation_budget': 6})
+        result = optimizer.minimize(lambda candidate: float(np.sum(candidate ** 2)))
+        self.assertEqual(result.evaluations, 36)
+        swaps = 0
+        for row in result.diagnostics['round_history'][1:]:
+            for child, parent, operator in zip(row['child_indices'], row['parent_indices'],
+                                               row['grid_sampling']['operators']):
+                if operator.startswith('half_swap_axis_'):
+                    axis = int(operator.rsplit('_', 1)[1])
+                    parent_key = optimizer.sampler.codec.encode(optimizer.candidates[parent])
+                    child_key = optimizer.sampler.codec.encode(optimizer.candidates[child])
+                    self.assertEqual(child_key, optimizer.sampler.swap_halves(parent_key, axis))
+                    swaps += 1
+        self.assertGreater(swaps, 0)
+        self.assertEqual(result.diagnostics['effective_settings']['sampling']['half_swap_probability'], .2)
+
     def test_finite_space_drains_unevaluated_candidates_and_stops(self):
         optimizer = create_optimizer(
             problem(n_points=1, bounds=(0.2,)), pool_size=2,
@@ -191,9 +288,9 @@ class GridOptimizerTests(unittest.TestCase):
             create_optimizer(problem(), run={"cache_objectives": False})
 
     def test_problem_size_and_seeded_target_are_controlled_by_config(self):
-        from FastMapSolver.__main__ import run_experiment
+        from tests.helpers import run_experiment
 
-        config = json.loads((ROOT / "runs/fastmap_grid.json").read_text())
+        config = json.loads((ROOT / "tests/fixtures/fastmap_grid.json").read_text())
         config["problem"].update(n_points=4, frequencies=[0.1, 0.5, 1.0])
         config["problem"].pop("frequency_range")
         config["problem"].pop("frequency_resolution")

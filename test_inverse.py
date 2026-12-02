@@ -9,7 +9,7 @@ from unittest.mock import patch
 import torch
 
 from forward import first_eels, first_eels_tensor, forward_pass
-from inverse import InverseSettings, inverse_pass, run_problem
+from staged_reconstruction import InverseSettings, inverse_pass, run_problem
 
 
 ROOT = Path(__file__).resolve().parent
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent
 class InverseTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.problem = json.loads((ROOT / "runs/staged_reconstruction.json").read_text())
+        cls.problem = json.loads((ROOT / "tests/fixtures/staged_reconstruction.json").read_text())
         # Numerical regression settings must not follow edits to the run example.
         cls.problem["solver"] = {
             "max_iterations": 10, "inner_steps": 60, "learning_rate": 0.01,
@@ -29,7 +29,7 @@ class InverseTests(unittest.TestCase):
         cls.physical = cls.problem["physical"]
 
     def test_existing_forward_example_regression(self):
-        payload = json.loads((ROOT / "runs/forward_triangle.json").read_text())
+        payload = json.loads((ROOT / "tests/fixtures/forward_triangle.json").read_text())
         result = forward_pass(**payload)
         # Recorded from the original forward.py before extracting shared routines.
         expected = torch.tensor([
@@ -122,7 +122,7 @@ class InverseTests(unittest.TestCase):
 
     def test_nonfinite_candidate_is_rejected_and_current_state_retained(self):
         initial = torch.tensor(self.problem["target_positions"], dtype=torch.float64)
-        with patch("inverse.reconstruct_sweep", return_value=(initial * float("nan"), [], {})):
+        with patch("staged_reconstruction.reconstruct_sweep", return_value=(initial * float("nan"), [], {})):
             result = inverse_pass(
                 [0.2, 0.3], [1.0, 2.0], n_points=3, n_dimensions=2,
                 physical=self.physical, initial_positions=initial,

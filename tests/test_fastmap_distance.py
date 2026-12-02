@@ -7,9 +7,9 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-from FastMapSolver import GridConfigurationCodec, SusceptibilityDistance
-from FastMapSolver import distance as distance_module
-from problems.plasmon.problem import PlasmonProblem
+from distances import GridConfigurationCodec, SusceptibilityDistance
+import distances as distance_module
+from problem import PlasmonProblem
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class FastMapDistanceTests(unittest.TestCase):
     def setUp(self):
-        config = json.loads((ROOT / "runs/distance_dataset.json").read_text())["problem"]
+        config = json.loads((ROOT / "tests/fixtures/distance_dataset.json").read_text())["problem"]
         config.update(n_points=3, frequencies=[0.7, 0.1, 1.5])
         config.pop("frequency_range")
         config.pop("frequency_resolution")

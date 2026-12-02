@@ -1,0 +1,7 @@
+{
+  "base_config": "tests/fixtures/algorithm_100_best.json",
+  "final_validation_frequency_count": 48001,
+  "runtime_cap_seconds": 172800,
+  "cpu": 2,
+  "estimated_spectrum_seconds": 209.66170096600035
+}

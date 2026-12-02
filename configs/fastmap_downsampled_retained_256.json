@@ -1,0 +1,96 @@
+{
+  "problem": {
+    "n_points": 10,
+    "n_dimensions": 2,
+    "bounds": [
+      1.0,
+      1.0
+    ],
+    "grid_spacing": 0.05,
+    "frequency_range": [
+      0.1,
+      5.0
+    ],
+    "frequency_resolution": 100,
+    "physical": {
+      "q": 1.0,
+      "electron_charge": 1.0,
+      "epsilon_b": 2.0,
+      "u0": 1.0,
+      "gamma": 0.01,
+      "fermi_level": 0.0,
+      "boltzmann_constant": 8.617333262e-05,
+      "temperature": 300.0
+    }
+  },
+  "target_positions": [
+    [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      0.95
+    ],
+    [
+      0.1,
+      0.8,
+      0.4,
+      0.7,
+      0.2,
+      0.9,
+      0.5,
+      0.3,
+      0.6,
+      0.95
+    ]
+  ],
+  "solver": {
+    "pool_size": 256,
+    "embedding": {
+      "dimensions": 3,
+      "pivot_iterations": 10,
+      "threshold": 0.0
+    },
+    "search": {
+      "num_starts": 16,
+      "round_evaluation_budget": 1024,
+      "embedding_mode": "refit",
+      "pool_update": "retain_elites",
+      "elite_count": 1.0,
+      "temperature": 1.0,
+      "method": "k_neighbors",
+      "k": 16,
+      "neighbor_attempts": 3,
+      "max_neighbors": 150,
+      "max_moves_per_start": 100,
+      "retain_global_best": true
+    },
+    "sampling": {
+      "local_probability": 0.5,
+      "relocation_probability": 0.3,
+      "restart_probability": 0.2,
+      "max_relocated_electrons": 3,
+      "attempts_per_child": 100
+    },
+    "distance": {
+      "type": "downsampled_spectrum",
+      "fraction": 0.5
+    },
+    "type": "fastmap"
+  },
+  "run": {
+    "seeds": [
+      42
+    ],
+    "threads": 1,
+    "workers": 1,
+    "wall_time_limit_seconds": 3600,
+    "evaluation_budget": 10000,
+    "cache_objectives": true
+  }
+}

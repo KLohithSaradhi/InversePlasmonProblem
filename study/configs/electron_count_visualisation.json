@@ -1,0 +1,47 @@
+{
+  "study": {
+    "type": "electron_counts",
+    "counts": [
+      10,
+      20,
+      30,
+      50,
+      100,
+      1000
+    ],
+    "enabled_counts": [
+      10,
+      20,
+      30,
+      50,
+      100
+    ],
+    "bounds": [
+      1.0,
+      1.0
+    ],
+    "grid_spacing": 0.025,
+    "seed": 123,
+    "frequency_range": [
+      0.1,
+      30.0
+    ],
+    "frequency_count": 6001,
+    "frequency_counts": {},
+    "physical": {
+      "q": 1.0,
+      "electron_charge": 1.0,
+      "epsilon_b": 2.0,
+      "u0": 1.0,
+      "gamma": 0.01,
+      "fermi_level": 0.0,
+      "boltzmann_constant": 8.617333262e-05,
+      "temperature": 300.0
+    },
+    "threads_small": 1,
+    "threads_large": 4,
+    "pair_block_size": 512,
+    "pair_cache_bytes": 33554432,
+    "save_every": 100
+  }
+}

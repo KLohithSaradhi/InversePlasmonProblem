@@ -1,0 +1,109 @@
+{
+  "problem": {
+    "n_points": 10,
+    "n_dimensions": 2,
+    "bounds": [
+      1.0,
+      1.0
+    ],
+    "grid_spacing": 0.05,
+    "frequency_range": [
+      0.1,
+      5.0
+    ],
+    "frequency_resolution": 1001,
+    "physical": {
+      "q": 1.0,
+      "electron_charge": 1.0,
+      "epsilon_b": 2.0,
+      "u0": 1.0,
+      "gamma": 0.01,
+      "fermi_level": 0.0,
+      "boltzmann_constant": 8.617333262e-05,
+      "temperature": 300.0
+    },
+    "objective": {
+      "type": "peaks",
+      "prominence_fraction": 0.05,
+      "minimum_prominence": 1e-08,
+      "top_k": null,
+      "frequency_weight": 4.0,
+      "height_weight": 0.2,
+      "width_weight": 0.05,
+      "missing_penalty": 1.0,
+      "extra_penalty": 0.25,
+      "frequency_tolerance": 0.02
+    },
+    "spectrum_backend": "paired"
+  },
+  "solver": {
+    "pool_size": 32,
+    "embedding": {
+      "dimensions": 8,
+      "pivot_iterations": 10,
+      "threshold": 0.0
+    },
+    "search": {
+      "num_starts": 10,
+      "round_evaluation_budget": 40,
+      "embedding_mode": "refit",
+      "pool_update": "retain_elites",
+      "elite_count": 1.0,
+      "temperature": 1.0,
+      "method": "k_neighbors",
+      "k": 8,
+      "neighbor_attempts": 3,
+      "max_neighbors": 150,
+      "max_moves_per_start": 100,
+      "retain_global_best": true
+    },
+    "sampling": {
+      "local_probability": 0.4,
+      "relocation_probability": 0.24,
+      "restart_probability": 0.16,
+      "max_relocated_electrons": 3,
+      "attempts_per_child": 100,
+      "half_swap_probability": 0.2
+    },
+    "distance": {
+      "type": "bare_transitions"
+    },
+    "type": "fastmap"
+  },
+  "target_positions": [
+    [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      0.95
+    ],
+    [
+      0.1,
+      0.8,
+      0.4,
+      0.7,
+      0.2,
+      0.9,
+      0.5,
+      0.3,
+      0.6,
+      0.95
+    ]
+  ],
+  "run": {
+    "seeds": [
+      43
+    ],
+    "threads": 1,
+    "workers": 1,
+    "wall_time_limit_seconds": 3600,
+    "evaluation_budget": 1000,
+    "cache_objectives": true
+  }
+}

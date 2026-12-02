@@ -1,0 +1,24 @@
+{
+  "seed": 20261127,
+  "base_config": "runs/algorithm_sweep_base.json",
+  "reference_suite": "outputs/descriptor_suite_peaks_20261126_approved",
+  "distance": {"type": "susceptibility"},
+  "runtime_cap_seconds": 7200,
+  "screening": {"seeds": [42, 43, 44], "evaluation_budget": 128},
+  "confirmation": {"seeds": [45, 46], "evaluation_budget": 256, "challengers": 2},
+  "final_validation_frequency_count": 48001,
+  "variants": [
+    {"id": "baseline", "label": "Previous baseline", "overrides": {}},
+    {"id": "pool64", "label": "Pool 64", "overrides": {"pool_size": 64}},
+    {"id": "starts8", "label": "8 search starts", "overrides": {"search": {"num_starts": 8}}},
+    {"id": "embedding8", "label": "8 embedding dimensions", "overrides": {"embedding": {"dimensions": 8}}},
+    {"id": "neighbors16", "label": "16 nearest neighbors", "overrides": {"search": {"k": 16}}},
+    {"id": "reuse_embedding", "label": "Reuse embedding", "overrides": {"search": {"embedding_mode": "reuse"}}},
+    {"id": "local_moves", "label": "More local moves", "overrides": {"sampling": {"local_probability": 0.85, "relocation_probability": 0.10, "restart_probability": 0.05}}},
+    {"id": "exploratory_moves", "label": "More relocations/restarts", "overrides": {"sampling": {"local_probability": 0.30, "relocation_probability": 0.40, "restart_probability": 0.30}}},
+    {"id": "selective_elites", "label": "Keep 25% of terminal elites", "overrides": {"search": {"elite_count": 0.25}}},
+    {"id": "cold_selection", "label": "Parent temperature 0.1", "overrides": {"search": {"temperature": 0.1}}},
+    {"id": "no_incumbent_retention", "label": "No forced incumbent retention", "overrides": {"search": {"retain_global_best": false}}},
+    {"id": "short_rounds", "label": "16 evaluations per round", "overrides": {"search": {"round_evaluation_budget": 16}}}
+  ]
+}

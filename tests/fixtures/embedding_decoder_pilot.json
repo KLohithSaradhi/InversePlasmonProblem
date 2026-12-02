@@ -1,0 +1,34 @@
+{
+  "base_config": "tests/fixtures/algorithm_sweep_base.json",
+  "reference_cases_directory": "outputs/gradient_pilot_20261128/cases",
+  "counts": [10, 20],
+  "dimensions": [16],
+  "seeds": [42, 43, 44],
+  "arms": ["mixed", "embedding_decoder", "projected_decoder"],
+  "evaluation_budget": 128,
+  "round_evaluation_budget": 64,
+  "solver_overrides": {
+    "pool_size": 64,
+    "search": {"num_starts": 8, "elite_count": 1.0}
+  },
+  "decoder": {
+    "type": "embedding_decoder",
+    "fraction": 0.8,
+    "neighbors": 10,
+    "gradient_steps": 16,
+    "backtracking_steps": 6,
+    "step_size": 0.05,
+    "trust_radius_steps": 4.0,
+    "noise_fraction": 0.03,
+    "repair_steps": 2,
+    "repair_trials": 8
+  },
+  "seconds_per_trial": 900,
+  "true_frequency_count": 6001,
+  "warm_start_evaluations": 0,
+  "record_embeddings": true,
+  "record_computation_events": true,
+  "screening_run_seed": 20261129,
+  "selection": "True peak loss only; MSE and strict recall are analysis-only",
+  "comparison": "Three-seed fixed-evaluation pilot: current mixed mutation, paper FMED anchor-distance decoding, direct frozen-FastMap projection decoding. Same 64 initial candidates, 8 starts, 64 evaluations per round, 16 dimensions. Decode 80% of child slots; reserve remaining slots for uniform restarts; mixed-policy fallback on failed decoding. No gradient step computes EELS. Added projection arm after spectrum-free calibration showed anchor-distance improvement need not reduce coordinate error at 16D."
+}

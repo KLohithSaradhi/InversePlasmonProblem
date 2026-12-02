@@ -1,0 +1,276 @@
+{
+  "configs": [
+    {
+      "previous": "runs/algorithm_100_best.json",
+      "config": "configs/algorithm_100_best.json",
+      "command": "python main.py optimize configs/algorithm_100_best.json"
+    },
+    {
+      "previous": "runs/algorithm_100_best_paired.json",
+      "config": "configs/algorithm_100_best_paired.json",
+      "command": "python main.py optimize configs/algorithm_100_best_paired.json"
+    },
+    {
+      "previous": "runs/algorithm_100_best_paired_plan.json",
+      "config": "configs/algorithm_100_best_paired_plan.json",
+      "command": "python main.py optimize configs/algorithm_100_best_paired_plan.json"
+    },
+    {
+      "previous": "runs/algorithm_100_best_plan.json",
+      "config": "configs/algorithm_100_best_plan.json",
+      "command": "python main.py optimize configs/algorithm_100_best_plan.json"
+    },
+    {
+      "previous": "runs/algorithm_sweep.json",
+      "config": "configs/algorithm_sweep.json",
+      "command": "python main.py sweep configs/algorithm_sweep.json"
+    },
+    {
+      "previous": "runs/algorithm_sweep_100.json",
+      "config": "configs/algorithm_sweep_100.json",
+      "command": "python main.py sweep configs/algorithm_sweep_100.json"
+    },
+    {
+      "previous": "runs/algorithm_sweep_100_base.json",
+      "config": "configs/algorithm_sweep_100_base.json",
+      "command": "python main.py optimize configs/algorithm_sweep_100_base.json"
+    },
+    {
+      "previous": "runs/algorithm_sweep_base.json",
+      "config": "configs/algorithm_sweep_base.json",
+      "command": "python main.py optimize configs/algorithm_sweep_base.json"
+    },
+    {
+      "previous": "runs/bare_transitions_d16_1000.json",
+      "config": "configs/bare_transitions_d16_1000.json",
+      "command": "python main.py sweep configs/bare_transitions_d16_1000.json"
+    },
+    {
+      "previous": "runs/bare_transitions_d16_starts8_round64_1000.json",
+      "config": "configs/bare_transitions_d16_starts8_round64_1000.json",
+      "command": "python main.py sweep configs/bare_transitions_d16_starts8_round64_1000.json"
+    },
+    {
+      "previous": "runs/descriptor_suite.json",
+      "config": "configs/descriptor_suite.json",
+      "command": "python main.py sweep configs/descriptor_suite.json"
+    },
+    {
+      "previous": "runs/descriptor_suite_full.json",
+      "config": "configs/descriptor_suite_full.json",
+      "command": "python main.py sweep configs/descriptor_suite_full.json"
+    },
+    {
+      "previous": "runs/descriptor_suite_full_offline.json",
+      "config": "study/configs/descriptor_suite_full_offline.json",
+      "command": "python main.py study study/configs/descriptor_suite_full_offline.json"
+    },
+    {
+      "previous": "runs/descriptor_suite_offline.json",
+      "config": "study/configs/descriptor_suite_offline.json",
+      "command": "python main.py study study/configs/descriptor_suite_offline.json"
+    },
+    {
+      "previous": "runs/descriptor_suite_peaks.json",
+      "config": "configs/descriptor_suite_peaks.json",
+      "command": "python main.py sweep configs/descriptor_suite_peaks.json"
+    },
+    {
+      "previous": "runs/distance_dataset.json",
+      "config": "study/configs/distance_dataset.json",
+      "command": "python main.py study study/configs/distance_dataset.json"
+    },
+    {
+      "previous": "runs/distance_dimension_comparison.json",
+      "config": "configs/distance_dimension_comparison.json",
+      "command": "python main.py sweep configs/distance_dimension_comparison.json"
+    },
+    {
+      "previous": "runs/electron_count_visualisation.json",
+      "config": "study/configs/electron_count_visualisation.json",
+      "command": "python main.py study study/configs/electron_count_visualisation.json"
+    },
+    {
+      "previous": "runs/embedding_decoder_pilot.json",
+      "config": "configs/embedding_decoder_pilot.json",
+      "command": "python main.py sweep configs/embedding_decoder_pilot.json"
+    },
+    {
+      "previous": "runs/embedding_dimension_comparison.json",
+      "config": "configs/embedding_dimension_comparison.json",
+      "command": "python main.py sweep configs/embedding_dimension_comparison.json"
+    },
+    {
+      "previous": "runs/fastmap_best_freq5.json",
+      "config": "configs/fastmap_best_freq5.json",
+      "command": "python main.py optimize configs/fastmap_best_freq5.json"
+    },
+    {
+      "previous": "runs/fastmap_best_freq5_plan.json",
+      "config": "configs/fastmap_best_freq5_plan.json",
+      "command": "python main.py sweep configs/fastmap_best_freq5_plan.json"
+    },
+    {
+      "previous": "runs/fastmap_dimensions.json",
+      "config": "study/configs/fastmap_dimensions.json",
+      "command": "python main.py study study/configs/fastmap_dimensions.json"
+    },
+    {
+      "previous": "runs/fastmap_downsampled.json",
+      "config": "configs/fastmap_downsampled.json",
+      "command": "python main.py optimize configs/fastmap_downsampled.json"
+    },
+    {
+      "previous": "runs/fastmap_downsampled_retained_256.json",
+      "config": "configs/fastmap_downsampled_retained_256.json",
+      "command": "python main.py optimize configs/fastmap_downsampled_retained_256.json"
+    },
+    {
+      "previous": "runs/fastmap_downsampled_smoke.json",
+      "config": "configs/fastmap_downsampled_smoke.json",
+      "command": "python main.py optimize configs/fastmap_downsampled_smoke.json"
+    },
+    {
+      "previous": "runs/fastmap_extended_downsampled.json",
+      "config": "configs/fastmap_extended_downsampled.json",
+      "command": "python main.py optimize configs/fastmap_extended_downsampled.json"
+    },
+    {
+      "previous": "runs/fastmap_extended_susceptibility.json",
+      "config": "configs/fastmap_extended_susceptibility.json",
+      "command": "python main.py optimize configs/fastmap_extended_susceptibility.json"
+    },
+    {
+      "previous": "runs/fastmap_freq5_starts10.json",
+      "config": "configs/fastmap_freq5_starts10.json",
+      "command": "python main.py optimize configs/fastmap_freq5_starts10.json"
+    },
+    {
+      "previous": "runs/fastmap_freq5_starts10_halfswap.json",
+      "config": "configs/fastmap_freq5_starts10_halfswap.json",
+      "command": "python main.py optimize configs/fastmap_freq5_starts10_halfswap.json"
+    },
+    {
+      "previous": "runs/fastmap_freq5_starts10_halfswap_plan.json",
+      "config": "configs/fastmap_freq5_starts10_halfswap_plan.json",
+      "command": "python main.py sweep configs/fastmap_freq5_starts10_halfswap_plan.json"
+    },
+    {
+      "previous": "runs/fastmap_freq5_starts10_halfswap_pool1024.json",
+      "config": "configs/fastmap_freq5_starts10_halfswap_pool1024.json",
+      "command": "python main.py optimize configs/fastmap_freq5_starts10_halfswap_pool1024.json"
+    },
+    {
+      "previous": "runs/fastmap_freq5_starts10_halfswap_pool1024_plan.json",
+      "config": "configs/fastmap_freq5_starts10_halfswap_pool1024_plan.json",
+      "command": "python main.py sweep configs/fastmap_freq5_starts10_halfswap_pool1024_plan.json"
+    },
+    {
+      "previous": "runs/fastmap_freq5_starts10_halfswap_pool4096.json",
+      "config": "configs/fastmap_freq5_starts10_halfswap_pool4096.json",
+      "command": "python main.py optimize configs/fastmap_freq5_starts10_halfswap_pool4096.json"
+    },
+    {
+      "previous": "runs/fastmap_freq5_starts10_halfswap_pool4096_2000.json",
+      "config": "configs/fastmap_freq5_starts10_halfswap_pool4096_2000.json",
+      "command": "python main.py optimize configs/fastmap_freq5_starts10_halfswap_pool4096_2000.json"
+    },
+    {
+      "previous": "runs/fastmap_freq5_starts10_halfswap_pool4096_2000_plan.json",
+      "config": "configs/fastmap_freq5_starts10_halfswap_pool4096_2000_plan.json",
+      "command": "python main.py sweep configs/fastmap_freq5_starts10_halfswap_pool4096_2000_plan.json"
+    },
+    {
+      "previous": "runs/fastmap_freq5_starts10_halfswap_pool4096_plan.json",
+      "config": "configs/fastmap_freq5_starts10_halfswap_pool4096_plan.json",
+      "command": "python main.py sweep configs/fastmap_freq5_starts10_halfswap_pool4096_plan.json"
+    },
+    {
+      "previous": "runs/fastmap_freq5_starts10_plan.json",
+      "config": "configs/fastmap_freq5_starts10_plan.json",
+      "command": "python main.py sweep configs/fastmap_freq5_starts10_plan.json"
+    },
+    {
+      "previous": "runs/fastmap_freq5_starts4_halfswap_pool4096.json",
+      "config": "configs/fastmap_freq5_starts4_halfswap_pool4096.json",
+      "command": "python main.py optimize configs/fastmap_freq5_starts4_halfswap_pool4096.json"
+    },
+    {
+      "previous": "runs/fastmap_freq5_starts4_halfswap_pool4096_plan.json",
+      "config": "configs/fastmap_freq5_starts4_halfswap_pool4096_plan.json",
+      "command": "python main.py sweep configs/fastmap_freq5_starts4_halfswap_pool4096_plan.json"
+    },
+    {
+      "previous": "runs/fastmap_grid.json",
+      "config": "configs/fastmap_grid.json",
+      "command": "python main.py optimize configs/fastmap_grid.json"
+    },
+    {
+      "previous": "runs/fastmap_grid_100.json",
+      "config": "configs/fastmap_grid_100.json",
+      "command": "python main.py optimize configs/fastmap_grid_100.json"
+    },
+    {
+      "previous": "runs/forward_gaussians.json",
+      "config": "configs/forward_gaussians.json",
+      "command": "python main.py forward configs/forward_gaussians.json"
+    },
+    {
+      "previous": "runs/forward_triangle.json",
+      "config": "configs/forward_triangle.json",
+      "command": "python main.py forward configs/forward_triangle.json"
+    },
+    {
+      "previous": "runs/forward_uniform.json",
+      "config": "configs/forward_uniform.json",
+      "command": "python main.py forward configs/forward_uniform.json"
+    },
+    {
+      "previous": "runs/gradient_pilot.json",
+      "config": "configs/gradient_pilot.json",
+      "command": "python main.py sweep configs/gradient_pilot.json"
+    },
+    {
+      "previous": "runs/single_electron_displacements.json",
+      "config": "study/configs/single_electron_displacements.json",
+      "command": "python main.py study study/configs/single_electron_displacements.json"
+    },
+    {
+      "previous": "runs/smoke_dataset.json",
+      "config": "study/configs/smoke_dataset.json",
+      "command": "python main.py study study/configs/smoke_dataset.json"
+    },
+    {
+      "previous": "runs/smoke_fastmap.json",
+      "config": "configs/smoke_fastmap.json",
+      "command": "python main.py optimize configs/smoke_fastmap.json"
+    },
+    {
+      "previous": "runs/smoke_random.json",
+      "config": "configs/smoke_random.json",
+      "command": "python main.py optimize configs/smoke_random.json"
+    },
+    {
+      "previous": "runs/smoke_staged.json",
+      "config": "configs/smoke_staged.json",
+      "command": "python main.py optimize configs/smoke_staged.json"
+    },
+    {
+      "previous": "runs/smoke_sweep.json",
+      "config": "configs/smoke_sweep.json",
+      "command": "python main.py sweep configs/smoke_sweep.json"
+    },
+    {
+      "previous": "runs/staged_reconstruction.json",
+      "config": "configs/staged_reconstruction.json",
+      "command": "python main.py optimize configs/staged_reconstruction.json"
+    }
+  ],
+  "notes": [
+    "Original runs/ inputs remain until retirement approval.",
+    "Canonical configs preserve numerical settings; old machine-specific CPU affinity and estimated times are omitted.",
+    "Sweeps use the shared runner in deterministic variant/matrix order rather than old bespoke scheduling.",
+    "Offline descriptor studies are separate from optimization sweeps to allow each input to be checked.",
+    "No new long experiment has been started."
+  ]
+}

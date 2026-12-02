@@ -1,0 +1,16 @@
+{
+  "study": {
+    "type": "descriptors",
+    "dataset": "../../explore/fastmap_distance/data/grid_10_points_1000",
+    "heldout_fraction": 0.2,
+    "development_pairs": 20000,
+    "bootstrap_repetitions": 100,
+    "validation_configurations": 50,
+    "validation_frequency_range": [
+      0.1,
+      30.0
+    ],
+    "validation_frequency_count": 6001,
+    "seed": 20261126
+  }
+}

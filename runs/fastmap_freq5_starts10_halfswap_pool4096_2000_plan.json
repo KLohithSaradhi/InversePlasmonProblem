@@ -1,0 +1,25 @@
+{
+  "base_config": "runs/fastmap_freq5_starts10_halfswap_pool4096_2000.json",
+  "selected_setup_source": "outputs/distance_dimension_comparison_20261128/trials/N10_bare_transitions_d8_seed43/config.json",
+  "counts": [
+    10
+  ],
+  "dimensions": [
+    8
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "evaluation_budget": 2000,
+  "round_evaluation_budget": 40,
+  "seconds_per_trial": 3600,
+  "true_frequency_count": 1001,
+  "fine_frequency_count": 4001,
+  "warm_start_evaluations": 0,
+  "record_embeddings": true,
+  "record_computation_events": true,
+  "selection": "True peak loss only; MSE and strict recall analysis-only",
+  "comparison": "Extend the 4,096-pool, ten-start experiment to 2,000 unique evaluations per seed (42\u201344). Fresh deterministic runs; compare the first 1,000 queries and losses with the preceding 1,000-evaluation ten-start runs. Preserve 40 evaluations/round, four/start, mixed mutation with 20% same-parent central half-swap proposals, bare-transition W1, 8D, 0.1\u20135 band and paired backend. Only peak loss drives optimization; MSE and recall are analysis-only. Bounded-memory JSON export and file hashing are used."
+}

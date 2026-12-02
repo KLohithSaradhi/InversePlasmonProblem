@@ -1,0 +1,25 @@
+{
+  "base_config": "tests/fixtures/fastmap_freq5_starts10_halfswap.json",
+  "selected_setup_source": "outputs/distance_dimension_comparison_20261128/trials/N10_bare_transitions_d8_seed43/config.json",
+  "counts": [
+    10
+  ],
+  "dimensions": [
+    8
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "evaluation_budget": 1000,
+  "round_evaluation_budget": 40,
+  "seconds_per_trial": 1800,
+  "true_frequency_count": 1001,
+  "fine_frequency_count": 4001,
+  "warm_start_evaluations": 0,
+  "record_embeddings": true,
+  "record_computation_events": true,
+  "selection": "True peak loss only; MSE and strict recall analysis-only",
+  "comparison": "Add 20% same-parent central half swaps to the ten-start baseline; preserve the relative 5:3:2 mix of local, relocation and restart proposals among the other 80%. Random axis, no reflection, central grid plane fixed on odd-length axes. Three seeds with 1,000 evaluations each; peak-loss selection and analysis-only MSE/recall unchanged."
+}

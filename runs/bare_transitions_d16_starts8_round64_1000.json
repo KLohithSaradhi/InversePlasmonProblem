@@ -1,0 +1,22 @@
+{
+  "base_config": "runs/algorithm_sweep_base.json",
+  "reference_cases_directory": "outputs/gradient_pilot_20261128/cases",
+  "counts": [10, 20],
+  "dimensions": [16],
+  "seeds": [43],
+  "evaluation_budget": 1000,
+  "round_evaluation_budget": 64,
+  "solver_overrides": {
+    "pool_size": 64,
+    "search": {
+      "num_starts": 8,
+      "elite_count": 1.0
+    }
+  },
+  "seconds_per_trial": 7200,
+  "true_frequency_count": 6001,
+  "warm_start_evaluations": 0,
+  "record_embeddings": true,
+  "selection": "True peak loss only; full-spectrum MSE and strict recall are analysis-only",
+  "comparison": "Broader search: 8 starts, 8 fresh evaluations allocated per start (64 per round), pool 64, all distinct terminal elites retained (up to 8); compare with completed seed-43 4-start/16-round/pool-32 runs at 1000 evaluations per count"
+}

@@ -1,0 +1,11 @@
+{
+  "study": {
+    "type": "correlation",
+    "dataset": "../../outputs/distance_dataset",
+    "seed": 42,
+    "heldout_fraction": 0.2,
+    "pca_components": 20,
+    "cca_components": 3,
+    "permutations": 99
+  }
+}
