@@ -14,10 +14,6 @@ forward response of the layout on the left.
 
 ![Ten electron positions and their corresponding forward spectrum](docs/figures/positions_and_spectrum.png)
 
-The shared forward calculation follows:
-
-```math
-\text{Positions} \longrightarrow (H,V) \longrightarrow \chi_0(\omega) \longrightarrow \varepsilon(\omega) \longrightarrow \operatorname{FirstEELS}(\omega)
 ```
 
 Here, **H** is the Hamiltonian, **V** the Coulomb interaction matrix, **χ₀** the
@@ -171,19 +167,6 @@ Each figure shows the target and achieved positions, their spectra, and peak los
 
 [Saved data and settings](study/examples/approved_targets/target_003/) · [Metrics](study/examples/approved_targets/target_003/metrics.json)
 
-### Target 4
-
-![Target 4: target and achieved layouts, spectra and loss curve](docs/figures/approved_target_004.png)
-
-[Saved data and settings](study/examples/approved_targets/target_004/) · [Metrics](study/examples/approved_targets/target_004/metrics.json)
-
-### Target 5
-
-![Target 5: target and achieved layouts, spectra and loss curve](docs/figures/approved_target_005.png)
-
-[Saved data and settings](study/examples/approved_targets/target_005/) · [Metrics](study/examples/approved_targets/target_005/metrics.json)
-
-The remaining runs were stopped at the user’s request.
 
 [Regenerate these figures](study/notebooks/publish_approved_runs.ipynb)
 
