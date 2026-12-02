@@ -14,12 +14,6 @@ forward response of the layout on the left.
 
 ![Ten electron positions and their corresponding forward spectrum](docs/figures/positions_and_spectrum.png)
 
-```
-
-Here, **H** is the Hamiltonian, **V** the Coulomb interaction matrix, **χ₀** the
-non-interacting susceptibility, and **ε** the dielectric matrix. FirstEELS is
-the largest modal loss, **Im(−1/λ)**, over the dielectric eigenvalues **λ**.
-
 ## How large is the search space?
 
 Including both boundaries, this grid has **21 × 21 = 441 sites**. For **N**
