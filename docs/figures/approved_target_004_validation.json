@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "grid_sites": 441,
+  "configuration_counts": {
+    "10": "69180774489220679208",
+    "20": "20545452073795523456710297564046190",
+    "30": "29595591605740730290851387608094566206004252016"
+  },
+  "rotations": [
+    {
+      "angle_degrees": 90,
+      "maximum_absolute_spectrum_error": 2.9733160378242474e-15,
+      "rmse": 2.0658101860064507e-16,
+      "forward_seconds": 0.09199468599399552,
+      "grid_feasible": true
+    },
+    {
+      "angle_degrees": 180,
+      "maximum_absolute_spectrum_error": 2.3869795029440866e-15,
+      "rmse": 1.320900641617191e-16,
+      "forward_seconds": 0.09554631600622088,
+      "grid_feasible": true
+    },
+    {
+      "angle_degrees": 270,
+      "maximum_absolute_spectrum_error": 4.381911500317415e-15,
+      "rmse": 2.683373852985362e-16,
+      "forward_seconds": 0.10417610302101821,
+      "grid_feasible": true
+    }
+  ],
+  "selected_peak_loss": 0.27788262649720696,
+  "matched_target_peaks": 0,
+  "target_peak_count": 4,
+  "source_run": "outputs/approved_targets_20261202_pool4096_e2000/target_004",
+  "verification_seconds": 0.9762419410399161,
+  "generation_seconds": 3.6262151380069554,
+  "presentation": {
+    "data_colors": [
+      "#0072B2",
+      "#E87722"
+    ],
+    "axes_color": "black",
+    "label_color": "black",
+    "tick_color": "black",
+    "plot_titles": false,
+    "all_axes_labeled": true
+  },
+  "target_id": 4
+}

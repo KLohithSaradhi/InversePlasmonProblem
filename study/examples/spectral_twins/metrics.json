@@ -1,0 +1,583 @@
+{
+  "source_directory": "outputs/spectral_twins_continuous_v2",
+  "method": "Continuous coordinate L-BFGS-B using normalized full-spectrum MSE and broadening continuation; initialized from the saved seed-44 FastMap result",
+  "claim": "Visually indistinguishable spectra within 0.1\u20135, not exact equality and not an all-frequency collision",
+  "continuous_positions": true,
+  "final_physics_unchanged": true,
+  "geometry": {
+    "pair_distance_multiset_rmse": 0.039817916538312896,
+    "best_alignment_rmsd": 0.1447915490535259,
+    "alignment": "72 starts per reflection; alternating assignment and rigid Procrustes, upper bound on optimal RMSD",
+    "noncongruent": true
+  },
+  "fit_calls": 822,
+  "fit_seconds": 15.87536814500345,
+  "validation": [
+    {
+      "label": "dense_band",
+      "frequency_range": [
+        0.1,
+        5.0
+      ],
+      "frequency_count": 16001,
+      "relative_l2_error": 0.0007444336801791042,
+      "maximum_error_fraction_of_target_peak": 0.0013799673526770366,
+      "metrics": {
+        "objective": 1.6600898384944836e-05,
+        "objective_type": "peaks",
+        "peak_frequency_loss": 0.0,
+        "peak_height_loss": 1.1688339045754063e-05,
+        "peak_width_loss": 4.912559339190772e-06,
+        "missing_peak_penalty": 0.0,
+        "extra_peak_penalty": 0.0,
+        "target_peak_count": 5,
+        "candidate_peak_count": 5,
+        "unmatched_target_peaks": 0,
+        "unmatched_candidate_peaks": 0,
+        "matched_peaks_within_tolerance": 5,
+        "peak_recall": 1.0,
+        "peak_precision": 1.0,
+        "mean_assigned_frequency_error": 0.0,
+        "target_peaks": [
+          {
+            "frequency": 2.8838125,
+            "height": 11.332418512749976,
+            "width": 0.01999651933261415,
+            "prominence": 11.329015202465989,
+            "endpoint": false
+          },
+          {
+            "frequency": 3.36676875,
+            "height": 7.148389340003431,
+            "width": 0.019957868719104432,
+            "prominence": 7.132751692893786,
+            "endpoint": false
+          },
+          {
+            "frequency": 4.4224125,
+            "height": 11.52643250156475,
+            "width": 0.020003624245539697,
+            "prominence": 11.52643250156475,
+            "endpoint": false
+          },
+          {
+            "frequency": 4.87413125,
+            "height": 4.794542391324503,
+            "width": 0.018268609830926152,
+            "prominence": 4.361803955787002,
+            "endpoint": false
+          },
+          {
+            "frequency": 4.95559375,
+            "height": 11.095361259138006,
+            "width": 0.019971691908996725,
+            "prominence": 11.07821273108764,
+            "endpoint": false
+          }
+        ],
+        "candidate_peaks": [
+          {
+            "frequency": 2.8838125,
+            "height": 11.332681941491247,
+            "width": 0.019995819136311432,
+            "prominence": 11.329100028558313,
+            "endpoint": false
+          },
+          {
+            "frequency": 3.36676875,
+            "height": 7.148160887550858,
+            "width": 0.019958686581476925,
+            "prominence": 7.132566371262117,
+            "endpoint": false
+          },
+          {
+            "frequency": 4.4224125,
+            "height": 11.525881789080168,
+            "width": 0.020004714083771802,
+            "prominence": 11.525881789080168,
+            "endpoint": false
+          },
+          {
+            "frequency": 4.87413125,
+            "height": 4.792822163619125,
+            "width": 0.018271412291329447,
+            "prominence": 4.359242611312203,
+            "endpoint": false
+          },
+          {
+            "frequency": 4.95559375,
+            "height": 11.094755959245152,
+            "width": 0.019975834970508366,
+            "prominence": 11.07899958686516,
+            "endpoint": false
+          }
+        ],
+        "assignments": [
+          {
+            "target": 0,
+            "candidate": 0,
+            "frequency_error": 0.0
+          },
+          {
+            "target": 1,
+            "candidate": 1,
+            "frequency_error": 0.0
+          },
+          {
+            "target": 2,
+            "candidate": 2,
+            "frequency_error": 0.0
+          },
+          {
+            "target": 3,
+            "candidate": 3,
+            "frequency_error": 0.0
+          },
+          {
+            "target": 4,
+            "candidate": 4,
+            "frequency_error": 0.0
+          }
+        ],
+        "spectrum_mse": 8.133783706269159e-07,
+        "spectrum_rmse": 0.0009018749196129782
+      },
+      "seconds": 3.3943344420404173
+    },
+    {
+      "label": "wider_band",
+      "frequency_range": [
+        0.1,
+        30.0
+      ],
+      "frequency_count": 6001,
+      "relative_l2_error": 1.0672715709661842,
+      "maximum_error_fraction_of_target_peak": 0.8507329588586077,
+      "metrics": {
+        "objective": 0.1657922685993516,
+        "objective_type": "peaks",
+        "peak_frequency_loss": 0.14682539682539683,
+        "peak_height_loss": 0.017647128100034253,
+        "peak_width_loss": 0.0013197436739205064,
+        "missing_peak_penalty": 0.0,
+        "extra_peak_penalty": 0.0,
+        "target_peak_count": 21,
+        "candidate_peak_count": 21,
+        "unmatched_target_peaks": 0,
+        "unmatched_candidate_peaks": 0,
+        "matched_peaks_within_tolerance": 5,
+        "peak_recall": 0.23809523809523808,
+        "peak_precision": 0.23809523809523808,
+        "mean_assigned_frequency_error": 1.0975198412698415,
+        "target_peaks": [
+          {
+            "frequency": 2.885683333333333,
+            "height": 10.9335528070613,
+            "width": 0.021265251632098803,
+            "prominence": 10.93013511500314,
+            "endpoint": false
+          },
+          {
+            "frequency": 3.3690666666666664,
+            "height": 6.778689978159467,
+            "width": 0.021585018274938417,
+            "prominence": 6.76305264959488,
+            "endpoint": false
+          },
+          {
+            "frequency": 4.4205499999999995,
+            "height": 11.133868840809846,
+            "width": 0.021245964481341417,
+            "prominence": 11.133868840809846,
+            "endpoint": false
+          },
+          {
+            "frequency": 4.874033333333332,
+            "height": 4.79547772457584,
+            "width": 0.018316753689159526,
+            "prominence": 4.315424175865096,
+            "endpoint": false
+          },
+          {
+            "frequency": 4.953766666666666,
+            "height": 10.721788308730883,
+            "width": 0.021204760001115375,
+            "prominence": 10.704569152542282,
+            "endpoint": false
+          },
+          {
+            "frequency": 5.207916666666666,
+            "height": 5.721932517935138,
+            "width": 0.019931180016602212,
+            "prominence": 5.669754864097402,
+            "endpoint": false
+          },
+          {
+            "frequency": 5.422199999999999,
+            "height": 5.262947342767938,
+            "width": 0.020652310833995102,
+            "prominence": 5.215804018416021,
+            "endpoint": false
+          },
+          {
+            "frequency": 5.766049999999999,
+            "height": 8.38954489102947,
+            "width": 0.020914850585977973,
+            "prominence": 8.36520192972418,
+            "endpoint": false
+          },
+          {
+            "frequency": 5.9902999999999995,
+            "height": 7.561991861253044,
+            "width": 0.021384416379159,
+            "prominence": 7.498828037166281,
+            "endpoint": false
+          },
+          {
+            "frequency": 6.508566666666666,
+            "height": 6.553472909845646,
+            "width": 0.020025558603077087,
+            "prominence": 6.542566186148687,
+            "endpoint": false
+          },
+          {
+            "frequency": 6.613216666666665,
+            "height": 4.387040009617599,
+            "width": 0.019672580873860923,
+            "prominence": 4.174599866673928,
+            "endpoint": false
+          },
+          {
+            "frequency": 6.957066666666666,
+            "height": 1.3440708343706496,
+            "width": 0.020247137991646014,
+            "prominence": 1.3090040500362596,
+            "endpoint": false
+          },
+          {
+            "frequency": 7.186299999999999,
+            "height": 8.545755069326638,
+            "width": 0.021464375207924213,
+            "prominence": 8.519756830993375,
+            "endpoint": false
+          },
+          {
+            "frequency": 7.565033333333332,
+            "height": 9.482730754419453,
+            "width": 0.019997807071522544,
+            "prominence": 9.472972279309962,
+            "endpoint": false
+          },
+          {
+            "frequency": 20.95525,
+            "height": 7.005261458938399,
+            "width": 0.021064917335667843,
+            "prominence": 7.004081105512152,
+            "endpoint": false
+          },
+          {
+            "frequency": 22.485133333333334,
+            "height": 6.425555303591376,
+            "width": 0.020739229842646978,
+            "prominence": 6.416626574154485,
+            "endpoint": false
+          },
+          {
+            "frequency": 23.02831666666667,
+            "height": 6.447465914472975,
+            "width": 0.021649430551562432,
+            "prominence": 6.417868648756383,
+            "endpoint": false
+          },
+          {
+            "frequency": 23.342266666666667,
+            "height": 7.5140411433247145,
+            "width": 0.02017417985958403,
+            "prominence": 7.514017318603088,
+            "endpoint": false
+          },
+          {
+            "frequency": 24.10471666666667,
+            "height": 6.864418353918809,
+            "width": 0.020906789354231847,
+            "prominence": 6.8577983610605315,
+            "endpoint": false
+          },
+          {
+            "frequency": 24.757533333333335,
+            "height": 6.948104970980661,
+            "width": 0.021077398670179548,
+            "prominence": 6.927065014167847,
+            "endpoint": false
+          },
+          {
+            "frequency": 25.136266666666668,
+            "height": 7.3509983394232785,
+            "width": 0.021616597320196718,
+            "prominence": 7.345939044796186,
+            "endpoint": false
+          }
+        ],
+        "candidate_peaks": [
+          {
+            "frequency": 2.885683333333333,
+            "height": 10.933801052564775,
+            "width": 0.021264520675676746,
+            "prominence": 10.930191723977552,
+            "endpoint": false
+          },
+          {
+            "frequency": 3.3690666666666664,
+            "height": 6.778487988254583,
+            "width": 0.02158510051793394,
+            "prominence": 6.762631279127283,
+            "endpoint": false
+          },
+          {
+            "frequency": 4.4205499999999995,
+            "height": 11.133345993803323,
+            "width": 0.021247084227866253,
+            "prominence": 11.133345993803323,
+            "endpoint": false
+          },
+          {
+            "frequency": 4.874033333333332,
+            "height": 4.793742022871897,
+            "width": 0.018317828435369776,
+            "prominence": 4.312451081640437,
+            "endpoint": false
+          },
+          {
+            "frequency": 4.953766666666666,
+            "height": 10.72123785124949,
+            "width": 0.021208889557597033,
+            "prominence": 10.705391651294164,
+            "endpoint": false
+          },
+          {
+            "frequency": 5.4521,
+            "height": 6.92147193837033,
+            "width": 0.021189376704581875,
+            "prominence": 6.9062063555932385,
+            "endpoint": false
+          },
+          {
+            "frequency": 5.7212,
+            "height": 5.47318011813408,
+            "width": 0.020270661593884576,
+            "prominence": 5.437184722025524,
+            "endpoint": false
+          },
+          {
+            "frequency": 6.259399999999999,
+            "height": 0.8771642273219292,
+            "width": 0.019680997632332442,
+            "prominence": 0.8400812011463689,
+            "endpoint": false
+          },
+          {
+            "frequency": 6.473683333333333,
+            "height": 9.966833127622685,
+            "width": 0.020082188401508994,
+            "prominence": 9.96185877165308,
+            "endpoint": false
+          },
+          {
+            "frequency": 7.0019166666666655,
+            "height": 8.879022934418586,
+            "width": 0.020690826620461067,
+            "prominence": 8.865132642736876,
+            "endpoint": false
+          },
+          {
+            "frequency": 7.619849999999999,
+            "height": 3.1032619270917605,
+            "width": 0.01996613105145073,
+            "prominence": 3.054414600791096,
+            "endpoint": false
+          },
+          {
+            "frequency": 7.799249999999999,
+            "height": 4.681705790660102,
+            "width": 0.02112785571294218,
+            "prominence": 4.67504809879015,
+            "endpoint": false
+          },
+          {
+            "frequency": 8.422166666666666,
+            "height": 8.060347482636399,
+            "width": 0.020401715504855034,
+            "prominence": 8.054402568595274,
+            "endpoint": false
+          },
+          {
+            "frequency": 9.722816666666665,
+            "height": 4.0366328978976185,
+            "width": 0.021301837098519627,
+            "prominence": 4.03519835479247,
+            "endpoint": false
+          },
+          {
+            "frequency": 23.40705,
+            "height": 5.946864623419146,
+            "width": 0.02155684605006769,
+            "prominence": 5.937325610592771,
+            "endpoint": false
+          },
+          {
+            "frequency": 23.95521666666667,
+            "height": 7.958443732443862,
+            "width": 0.02049471223134347,
+            "prominence": 7.9558720900320345,
+            "endpoint": false
+          },
+          {
+            "frequency": 24.912016666666666,
+            "height": 4.147040675446531,
+            "width": 0.020114892281835495,
+            "prominence": 4.1401163698132715,
+            "endpoint": false
+          },
+          {
+            "frequency": 25.475133333333336,
+            "height": 6.733749916503132,
+            "width": 0.02052260420039076,
+            "prominence": 6.729697559890772,
+            "endpoint": false
+          },
+          {
+            "frequency": 26.322300000000002,
+            "height": 7.6204176941799595,
+            "width": 0.020231346170771047,
+            "prominence": 7.611277079123738,
+            "endpoint": false
+          },
+          {
+            "frequency": 26.915316666666666,
+            "height": 8.138434508273361,
+            "width": 0.02064668839282291,
+            "prominence": 8.138415265194265,
+            "endpoint": false
+          },
+          {
+            "frequency": 28.245866666666668,
+            "height": 7.409646869416881,
+            "width": 0.0204241772077971,
+            "prominence": 7.407870425878195,
+            "endpoint": false
+          }
+        ],
+        "assignments": [
+          {
+            "target": 0,
+            "candidate": 0,
+            "frequency_error": 0.0
+          },
+          {
+            "target": 1,
+            "candidate": 1,
+            "frequency_error": 0.0
+          },
+          {
+            "target": 2,
+            "candidate": 2,
+            "frequency_error": 0.0
+          },
+          {
+            "target": 3,
+            "candidate": 3,
+            "frequency_error": 0.0
+          },
+          {
+            "target": 4,
+            "candidate": 4,
+            "frequency_error": 0.0
+          },
+          {
+            "target": 5,
+            "candidate": 5,
+            "frequency_error": 0.24418333333333386
+          },
+          {
+            "target": 6,
+            "candidate": 6,
+            "frequency_error": 0.2990000000000004
+          },
+          {
+            "target": 7,
+            "candidate": 8,
+            "frequency_error": 0.7076333333333338
+          },
+          {
+            "target": 8,
+            "candidate": 7,
+            "frequency_error": 0.2690999999999999
+          },
+          {
+            "target": 9,
+            "candidate": 11,
+            "frequency_error": 1.290683333333333
+          },
+          {
+            "target": 10,
+            "candidate": 13,
+            "frequency_error": 3.1095999999999995
+          },
+          {
+            "target": 11,
+            "candidate": 10,
+            "frequency_error": 0.6627833333333326
+          },
+          {
+            "target": 12,
+            "candidate": 9,
+            "frequency_error": 0.1843833333333338
+          },
+          {
+            "target": 13,
+            "candidate": 12,
+            "frequency_error": 0.8571333333333335
+          },
+          {
+            "target": 14,
+            "candidate": 15,
+            "frequency_error": 2.999966666666669
+          },
+          {
+            "target": 15,
+            "candidate": 16,
+            "frequency_error": 2.4268833333333326
+          },
+          {
+            "target": 16,
+            "candidate": 14,
+            "frequency_error": 0.3787333333333329
+          },
+          {
+            "target": 17,
+            "candidate": 18,
+            "frequency_error": 2.980033333333335
+          },
+          {
+            "target": 18,
+            "candidate": 17,
+            "frequency_error": 1.3704166666666673
+          },
+          {
+            "target": 19,
+            "candidate": 19,
+            "frequency_error": 2.157783333333331
+          },
+          {
+            "target": 20,
+            "candidate": 20,
+            "frequency_error": 3.1096000000000004
+          }
+        ],
+        "spectrum_mse": 0.7474797043138152,
+        "spectrum_rmse": 0.8645690859114817
+      },
+      "seconds": 0.9519242880051024
+    }
+  ]
+}

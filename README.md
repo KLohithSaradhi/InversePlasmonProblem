@@ -1,133 +1,230 @@
-# Inverse plasmon design with FastMap
+# Inverse Plasmon Design
 
-A script-based course project for finding electron layouts that reproduce a target
-FirstEELS spectrum. Run everything from this folder; no editable install or
-neighboring FastMap checkout is required.
+**Given an electron energy-loss spectrum, can we find an electron layout that produces it?**
 
-## Quick start
+This project searches discrete electron configurations using FastMap-guided
+black-box optimization. A forward model maps positions to a FirstEELS spectrum;
+the inverse task searches for a layout whose spectral peaks match a target.
 
-Python 3.10 or newer on Linux/WSL is required (the coordinator uses POSIX file locks). Install the dependencies in your environment:
+## From electron positions to a spectrum
+
+The example below places **10 electrons** in a unit square on a grid with spacing
+**0.05**. Each grid site can hold one electron. The spectrum on the right is the
+forward response of the layout on the left.
+
+![Ten electron positions and their corresponding forward spectrum](docs/figures/positions_and_spectrum.png)
+
+The shared forward calculation follows:
+
+$$
+\text{Positions}
+\longrightarrow (H,V)
+\longrightarrow \chi_0(\omega)
+\longrightarrow \varepsilon(\omega)
+\longrightarrow \operatorname{FirstEELS}(\omega).
+$$
+
+Here, $H$ is the Hamiltonian, $V$ the Coulomb interaction matrix, $\chi_0$ the
+non-interacting susceptibility, and $\varepsilon$ the dielectric matrix.
+FirstEELS is the largest modal value of $\operatorname{Im}[-1/\lambda(\omega)]$,
+where $\lambda$ ranges over the dielectric eigenvalues.
+
+## How large is the search space?
+
+Including both boundaries, this grid has **21 × 21 = 441 sites**. For $N$
+indistinguishable electrons occupying distinct sites, the number of layouts is
+
+$$
+\Omega(N)=\binom{441}{N}=\frac{441!}{N!\,(441-N)!}.
+$$
+
+| Electrons | Possible layouts on the same grid |
+| ---: | ---: |
+| **10** | **69,180,774,489,220,679,208** ≈ $6.918\times10^{19}$ |
+| 20 | $2.055\times10^{34}$ |
+| 30 | $2.960\times10^{46}$ |
+
+More generally, for a rectangular box with side lengths $L_x,L_y$ and spacing
+$h$, $M=(\lfloor L_x/h\rfloor+1)(\lfloor L_y/h\rfloor+1)$ and
+$\Omega(N)=\binom{M}{N}$. These counts treat rotated layouts as distinct site sets;
+permuting electron labels does not create a new layout.
+
+## Why the inverse problem is not unique
+
+Rotate the example by **90°, 180° or 270°** about the center of the square.
+The occupied sites change, while all pairwise distances remain the same.
+In this model, the interaction matrices depend on those distances, so the
+corresponding spectra overlap to numerical precision.
+
+![Original and rotated electron layouts with overlapping spectra](docs/figures/rotation_nonuniqueness.png)
+
+**A spectrum cannot determine a unique orientation.** Without fixing orientation,
+the inverse problem fails the uniqueness condition for a well-posed problem.
+These examples are equivalent under rigid rotation; they demonstrate non-uniqueness
+in laboratory coordinates, rather than different internal geometries.
+
+## Different geometries with nearly identical spectra
+
+A stronger visual example uses the same 10-electron target and a second layout
+with **different internal geometry**. Their raw spectra nearly overlap across
+**0.1–5.0**, with the same physical parameters and broadening of **0.01**.
+
+![Two different electron geometries with visually overlapping spectra](docs/figures/different_geometries_spectrum.png)
+
+| Independent check on 16,001 frequencies | Result |
+| --- | ---: |
+| Relative spectral L2 error | **0.0744%** |
+| Largest pointwise difference / target's tallest peak | **0.138%** |
+| Target peaks matched within 0.02 | **5 of 5** |
+| RMSE between sorted pair-distance lists | **0.03982 model units** |
+
+The different pair-distance lists prove that these layouts cannot be related by
+translation, rotation, reflection or electron relabeling. Both remain inside the
+same unit square.
+
+This example uses **continuous positions**. It was obtained in a separate direct
+spectrum-fitting study, initialized from the saved FastMap result; the existing
+lattice FastMap run retains its peak-only objective. The close match is
+**approximate and band-limited**: the spectra differ when the comparison window
+is extended to 0.1–30. This illustrates the ambiguity of recovering a geometry
+from a limited spectral window, rather than proving exact all-frequency equality.
+
+[Coordinates, spectra and physical settings](study/examples/spectral_twins/) ·
+[Fit method and independent checks](study/examples/spectral_twins/metrics.json)
+
+The optimization goal is therefore a **spectrally matching layout**. Recovering
+the exact original coordinates is not required for a successful spectral match.
+
+## Searching with FastMap
+
+1. **Describe candidates cheaply.** Bare-transition signatures summarize
+   single-particle transition energy gaps. A normalized Wasserstein-1 distance
+   compares these distributions without a full frequency sweep.
+2. **Embed the candidate pool.** FastMap represents candidate distances in a
+   lower-dimensional space used to guide search.
+3. **Create legal children.** Mix local moves, multi-electron relocations,
+   independent restarts and centered half swaps within a parent layout.
+4. **Evaluate promising layouts.** Compute their true spectra with the paired
+   forward backend and score them against the target.
+5. **Select by peaks.** Minimize peak assignment loss, including frequency,
+   height and width errors plus unmatched-peak penalties. Full-spectrum MSE is
+   logged for analysis and has **zero weight** in this run's selection objective.
+
+## A saved inverse-design result
+
+The figure below comes from a completed **10-electron, 1,000-evaluation run**.
+Orange denotes the target and best-so-far loss; blue denotes the achieved result
+and individually evaluated losses.
+
+![Target and achieved layouts, target and achieved spectra, and loss versus unique evaluations](docs/figures/inverse_design_result.png)
+
+| Run setting | Value |
+| --- | --- |
+| Distance / FastMap dimensions | Uniform bare-transition W1 / **8** |
+| Candidate pool / search starts | **1,024 / 10** |
+| Evaluations per round / total | **40 / 1,000** |
+| Frequency window / samples | **0.1–5.0 / 1,001** |
+| Broadening / random seed | **0.01 / 44** |
+
+| Observed result | Value |
+| --- | ---: |
+| Initial → final best peak loss | **0.699675 → 0.057648** |
+| Target peaks matched within 0.02 | **4 of 5 (80%)** |
+| Evaluation at which the best layout was found | **322** |
+| Full-spectrum MSE, analysis only | **0.503186** |
+
+This is one selected illustrative run, not an average across seeds. The spectra
+still differ in peak heights and one target peak misses the frequency tolerance.
+A separate 4,001-frequency check retained **4/5** matched target peaks and measured
+peak loss **0.056269**. It was performed after optimization and did not select
+the winning layout.
+
+The loss curve uses **unique objective evaluations** on the horizontal axis.
+Repeated cached layouts do not consume this budget. Target generation and final
+verification are outside the search count.
+
+[Saved example and exact config](study/examples/readme_run/) ·
+[Run metrics and original source references](study/examples/readme_run/metrics.json) ·
+[Rotation and figure validation](docs/figures/validation.json)
+
+<!-- APPROVED_TARGET_RUNS_START -->
+## Results across five approved targets
+
+These are the five reviewed 10-electron targets with at least three peaks. Each run uses bare-transition W1, 8 FastMap dimensions, a 4,096-candidate pool, 10 starts, 40 evaluations per round and a 2,000-evaluation budget (seed 43). The grid spacing is 0.05; spectra cover 0.1–5.0 with 1,001 samples and broadening 0.01.
+
+Peak assignment loss selects each achieved layout. Full-spectrum MSE and strict peak recall are recorded for analysis. Curves use unique evaluations.
+
+| Target | Status | Evaluations | Peak loss | Target peaks matched within 0.02 |
+| --- | --- | ---: | ---: | ---: |
+| 3 | Complete | 2,000 | 0.121660 | 1/5 |
+| 4 | Complete | 2,000 | 0.277883 | 0/4 |
+| 5 | Complete | 2,000 | 0.141474 | 0/4 |
+| 6 | Interrupted | — | — | — |
+| 7 | Stopped | — | — | — |
+
+Each figure shows the target and achieved positions, their spectra, and peak loss versus evaluations. The table reports strict peak recall separately because a lower assignment loss does not necessarily mean more peaks lie inside the 0.02 frequency tolerance.
+
+### Target 3
+
+![Target 3: target and achieved layouts, spectra and loss curve](docs/figures/approved_target_003.png)
+
+[Saved data and settings](study/examples/approved_targets/target_003/) · [Metrics](study/examples/approved_targets/target_003/metrics.json)
+
+### Target 4
+
+![Target 4: target and achieved layouts, spectra and loss curve](docs/figures/approved_target_004.png)
+
+[Saved data and settings](study/examples/approved_targets/target_004/) · [Metrics](study/examples/approved_targets/target_004/metrics.json)
+
+### Target 5
+
+![Target 5: target and achieved layouts, spectra and loss curve](docs/figures/approved_target_005.png)
+
+[Saved data and settings](study/examples/approved_targets/target_005/) · [Metrics](study/examples/approved_targets/target_005/metrics.json)
+
+The remaining runs were stopped at the user’s request.
+
+[Regenerate these figures](study/notebooks/publish_approved_runs.ipynb)
+
+<!-- APPROVED_TARGET_RUNS_END -->
+
+## What's Next
+
+1. **Compare with ML surrogates.** Benchmark the current search against machine-learning surrogate models under matched evaluation budgets.
+2. **Make the search more stable and adaptable.** The current search is still finicky. Add more intelligent exploration and candidate selection so it responds better to different target spectra and produces more consistent results.
+
+## Reproduce the presentation
+
+Run from the repository root in a Python 3.10+ Linux/WSL environment:
 
 ```bash
 python -m pip install -r requirements.txt
-python main.py validate configs/smoke_fastmap.json
-python main.py optimize configs/smoke_fastmap.json --output outputs/demo
-python main.py plot outputs/demo
+python -m study.presentation
+python -m study.spectral_twins --plot-example study/examples/spectral_twins --output docs/figures
 ```
 
-The smoke config uses three electrons and eight unique evaluations. It checks the
-workflow; it is not an optimization benchmark. Full experiment configs retain their
-original particle counts and budgets and can be much more expensive.
+This regenerates the figures from the compact saved example and verifies the
+spectra and rotations through the shared forward backend. It does not launch
+optimization. PNG and SVG versions are saved under `docs/figures/`.
 
-## Commands
-
-| Command | Purpose | Example input |
-| --- | --- | --- |
-| `forward` | Compute one layout's spectrum and save timings | `configs/forward_triangle.json` |
-| `optimize` | Run the chosen method for the configured seeds | `configs/fastmap_freq5_starts10_halfswap_pool4096_2000.json` |
-| `sweep` | Compare variants or matrix axes through the same runner | `configs/smoke_sweep.json` |
-| `study` | Run a saved analysis protocol | `study/configs/smoke_dimensions.json` |
-| `plot` | Regenerate plots from saved arrays and scalar logs | An output directory |
-| `validate` | Validate an optimization config without computing a target | An optimization config |
-
-Commands taking a config accept `--output DIRECTORY`. Use a new directory for each
-run. For example:
+To launch a new optimization with the illustrated settings:
 
 ```bash
-python main.py forward configs/forward_triangle.json --output outputs/forward_demo
-python main.py optimize configs/smoke_random.json --output outputs/random_demo
-python main.py optimize configs/smoke_staged.json --output outputs/staged_demo
-python main.py sweep configs/smoke_sweep.json --output outputs/sweep_demo
-python main.py study study/configs/smoke_dataset.json --output outputs/dataset_demo
-python main.py study study/configs/smoke_dimensions.json --output outputs/dimensions_demo
+python main.py optimize study/examples/readme_run/config.json --output outputs/readme_run
+python main.py plot outputs/readme_run
 ```
 
-Optimization progress uses **unique objective evaluations**. Timings are logged
-separately. When `problem.objective.type` is `peaks`, only peak assignment loss
-selects candidates. Full-spectrum MSE and peak recall remain logged for analysis.
-MSE is also available as an explicitly selected legacy objective.
+## Repository guide
 
-The continuous staged reconstruction experiment retains its **MSE objective and
-iteration budget**. Its actual forward calls are reported separately; iterations
-are not comparable to the unique-evaluation budgets used by the discrete searches.
-
-## Code layout
-
-| Files | Responsibility |
+| Location | Purpose |
 | --- | --- |
-| `main.py`, `configuration.py`, `execution.py` | CLI, config checks, shared execution and sweeps |
-| `forward.py`, `paired_response.py`, `problem.py` | Reference/paired forward backends and layout constraints |
-| `objectives.py` | Peak assignment and MSE scoring |
-| `descriptors.py`, `distances.py`, `descriptor_distances.py` | Shared descriptors and cached metrics |
-| `fastmap.py`, `optimizer.py`, `mutations.py` | Embedding, search, legal proposals and grid adapter |
-| `experiment.py`, `artifacts.py`, `instrumentation.py`, `checkpoint.py` | Evaluation records, timing, provenance and recovery |
-| `decoder.py`, `gradient_moves.py`, `staged_reconstruction.py` | Explicit experimental methods |
-| `study/` | Study scripts, study-only configs and study notebooks |
-| `plotting.py`, `notebooks/` | Saved-result plots and thin interactive entry points |
-| `configs/`, `tests/`, `docs/` | Inputs, validation and documentation |
+| `main.py`, `execution.py` | Shared entry point and experiment runner |
+| `forward.py`, `paired_response.py`, `problem.py` | Physics and layout constraints |
+| `fastmap.py`, `optimizer.py`, `mutations.py` | Embedding, search and candidate creation |
+| `objectives.py`, `distances.py`, `descriptors.py` | Peak scoring and distance representations |
+| `configs/` | Optimization inputs |
+| `study/` | Study scripts, study configs, notebooks and the saved example |
+| `tests/` | Numerical and execution checks |
 
-See [configuration options](docs/CONFIGURATION.md), [retirement review](docs/RETIREMENT_PLAN.md),
-and [FastMap provenance](docs/FASTMAP_PROVENANCE.md). The old directories are present
-only while the final retirement list awaits review. New runs use the root scripts.
-
-## Outputs and recovery
-
-Each optimization creates `config.json`, `provenance.json`, a source snapshot and
-one `seed_N/` directory per seed. Each seed records its console log, status,
-computation events and target arrays. Its `trial/` contains:
-
-- `evaluations.sqlite3` and `evaluations.jsonl`: unique layouts, spectra, losses,
-  analysis metrics and objective times.
-- `best.npz`: selected layout, target and selected spectra.
-- `results.json`, `heartbeat.json`, `evaluations.csv`: results and progress.
-- `summary.png` and `summary.pdf`: spectrum/layout comparison and curves versus evaluations.
-- Optional `embeddings/`: per-round FastMap coordinates and active-dimension observations.
-
-Source snapshots are provenance only. The runner never executes them. Resume uses
-the current source and rejects changed configs or source hashes:
-
-```bash
-python main.py optimize configs/smoke_fastmap.json --resume outputs/demo
-```
-
-Completed seeds are retained. Interrupted seeds are archived under `attempts/`
-and replayed deterministically using saved objective spectra. Signatures, proposals
-and gradients may be recomputed; this is not an exact optimizer-state checkpoint.
-Time-dependent gradient schedules can differ after a restart. A `STOP` file in the
-run directory requests a cooperative stop between operations; remove it before
-explicitly resuming. Staged runs restart their iteration sequence on resume.
-
-The wall limit is checked between operations. An in-flight forward call, embedding,
-or staged iteration cannot be preempted safely by that check. Target generation,
-independent final verification and optional fine-grid analysis are outside the
-search evaluation budget and have their own timing records.
-
-## Studies and notebooks
-
-Open study notebooks under `study/notebooks/`; forward and optimization notebooks remain under `notebooks/`. Computation is opt-in; the notebooks invoke
-`main.py` and display saved artifacts. The electron-count notebook prepares the
-1000-electron case but leaves execution off by default.
-
-Study types include datasets and audits, descriptor comparisons, PCA/CCA,
-embedding-dimension curves, geometry symmetries/resolution checks, single-electron
-displacements, electron-count spectra and decoder calibration. Historical
-embedding studies with `visited` or `mutation_pool` cohorts require the archived
-pilot named in their config. `smoke_dimensions.json` uses independent uniform
-samples and requires no historical runs.
-
-## Validation and submission
-
-```bash
-python -m pytest -q
-python submission.py --output outputs/course_source.zip
-```
-
-The archive uses an explicit source allowlist. It excludes the multi-gigabyte
-historical outputs, caches, neighboring checkouts and retired command trees.
-Original coordinator tests pending retirement are excluded; the archive retains
-numerical tests and tests for the replacement runner. A hash manifest lists every
-included file. Historical configs under `tests/fixtures/` are numerical regression
-inputs, not supported commands.
-
-Selection of reproducible result examples is deferred. The source archive can be
-validated now; it is not the final example-curated course submission.
+[Usage and recovery](docs/USAGE.md) · [Configuration reference](docs/CONFIGURATION.md) ·
+[FastMap source provenance](docs/FASTMAP_PROVENANCE.md)

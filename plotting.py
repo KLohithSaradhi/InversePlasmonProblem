@@ -149,6 +149,7 @@ if __name__ == "__main__":
 def plot_trial(folder):
     """Plot canonical saved results using evaluations for progress axes."""
     import csv
+    blue,orange = "#0072B2","#E87722"
     folder=Path(folder)
     cfg=json.loads((folder/'config.json').read_text())
     event_file=folder/'evaluations.jsonl'
@@ -162,10 +163,10 @@ def plot_trial(folder):
     label='Peak loss' if cfg['problem'].get('objective',{}).get('type','mse')=='peaks' else 'Spectrum MSE'
     if rows:
         x=[r['evaluation'] for r in rows]
-        axes[0,0].step(x,[r['best_objective'] for r in rows],where='post')
-        axes[1,1].step(x,[r['incumbent_spectrum_mse'] for r in rows],where='post',label='Selected candidate MSE')
+        axes[0,0].step(x,[r['best_objective'] for r in rows],where='post',color=orange)
+        axes[1,1].step(x,[r['incumbent_spectrum_mse'] for r in rows],where='post',color=blue,label='Selected candidate MSE')
         if rows[0].get('incumbent_peak_recall') is not None:
-            recall=axes[1,1].twinx();recall.step(x,[r['incumbent_peak_recall'] for r in rows],color='orange',where='post');recall.set(ylabel='Strict recall',ylim=(0,1))
+            recall=axes[1,1].twinx();recall.step(x,[r['incumbent_peak_recall'] for r in rows],color=orange,where='post');recall.set(ylabel='Strict recall',ylim=(0,1))
         with (folder/'evaluations.csv').open('w',newline='') as stream:
             fields=list(dict.fromkeys(k for row in rows for k,v in row.items() if not isinstance(v,(dict,list))))
             writer=csv.DictWriter(stream,fieldnames=fields,extrasaction='ignore');writer.writeheader();writer.writerows([{k:v for k,v in row.items() if k in fields} for row in rows])
@@ -177,13 +178,17 @@ def plot_trial(folder):
     axes[0,0].set(xlabel='Unique objective evaluations' if rows else 'Reconstruction iteration',ylabel=label)
     axes[1,1].set(xlabel='Unique objective evaluations',ylabel='Spectrum MSE (analysis when peaks selected)')
     with np.load(folder/'best.npz') as a:
-        axes[0,1].plot(a['frequencies'],a['target_spectrum'],color='black',label='Target')
-        axes[0,1].plot(a['frequencies'],a['spectrum'],label='Selected');axes[0,1].legend()
+        axes[0,1].plot(a['frequencies'],a['target_spectrum'],color=orange,label='Target')
+        axes[0,1].plot(a['frequencies'],a['spectrum'],color=blue,label='Selected');axes[0,1].legend()
         for key,marker,name in [('target_positions','x','Target'),('positions','o','Selected')]:
             pos=a[key]
-            if pos.size:axes[1,0].scatter(pos[0],pos[1] if len(pos)>1 else np.zeros(pos.shape[1]),marker=marker,label=name)
+            if pos.size:axes[1,0].scatter(pos[0],pos[1] if len(pos)>1 else np.zeros(pos.shape[1]),marker=marker,color=orange if key=='target_positions' else blue,label=name)
     axes[0,1].set(xlabel='Frequency',ylabel='FirstEELS');axes[1,0].set(xlabel='x',ylabel='y (first two coordinates)',aspect='equal');axes[1,0].legend()
-    for axis in axes.flat:axis.grid(alpha=.15)
+    for axis in fig.axes:
+        axis.xaxis.label.set_color('black');axis.yaxis.label.set_color('black')
+        axis.tick_params(axis='both',colors='black')
+        for spine in axis.spines.values():spine.set_color('black')
+        axis.grid(alpha=.15)
     for extension in ['png','pdf']:fig.savefig(folder/f'summary.{extension}',dpi=150)
     plt.close(fig)
     return folder/'summary.png'

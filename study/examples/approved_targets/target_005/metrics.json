@@ -1,0 +1,219 @@
+{
+  "source_run": "outputs/approved_targets_20261202_pool4096_e2000/target_005",
+  "target_id": 5,
+  "seed": 43,
+  "evaluations": 2000,
+  "best_evaluation": 1641,
+  "initial_peak_loss": 0.401025209730054,
+  "metrics": {
+    "loss": 0.14147421698283938,
+    "objective": 0.14147421698283938,
+    "objective_type": "peaks",
+    "peak_frequency_loss": 0.10500000000000016,
+    "peak_height_loss": 0.034952081397097066,
+    "peak_width_loss": 0.001522135585742156,
+    "missing_peak_penalty": 0.0,
+    "extra_peak_penalty": 0.0,
+    "target_peak_count": 4,
+    "candidate_peak_count": 4,
+    "unmatched_target_peaks": 0,
+    "unmatched_candidate_peaks": 0,
+    "matched_peaks_within_tolerance": 0,
+    "peak_recall": 0.0,
+    "peak_precision": 0.0,
+    "mean_assigned_frequency_error": 0.1286250000000002,
+    "target_peaks": [
+      {
+        "frequency": 3.0595999999999997,
+        "height": 7.40391214993824,
+        "width": 0.020790495528832498,
+        "prominence": 7.398700134780012,
+        "endpoint": false
+      },
+      {
+        "frequency": 3.8190999999999997,
+        "height": 7.420618487020948,
+        "width": 0.020118370143427544,
+        "prominence": 7.412266165118368,
+        "endpoint": false
+      },
+      {
+        "frequency": 4.4071,
+        "height": 6.134920077227314,
+        "width": 0.01993880574327811,
+        "prominence": 6.095962566471455,
+        "endpoint": false
+      },
+      {
+        "frequency": 4.7059999999999995,
+        "height": 10.884722350849943,
+        "width": 0.021380005418183856,
+        "prominence": 10.884722350849943,
+        "endpoint": false
+      }
+    ],
+    "candidate_peaks": [
+      {
+        "frequency": 3.1134999999999997,
+        "height": 4.1885658872991165,
+        "width": 0.020122630968870237,
+        "prominence": 4.182762132371451,
+        "endpoint": false
+      },
+      {
+        "frequency": 3.7358,
+        "height": 6.651307315621155,
+        "width": 0.020731264065874555,
+        "prominence": 6.645446175498637,
+        "endpoint": false
+      },
+      {
+        "frequency": 4.167,
+        "height": 2.735791993733641,
+        "width": 0.020383286016380175,
+        "prominence": 2.7263591992887815,
+        "endpoint": false
+      },
+      {
+        "frequency": 4.8432,
+        "height": 11.109810865151534,
+        "width": 0.020561633764747178,
+        "prominence": 11.109810865151534,
+        "endpoint": false
+      }
+    ],
+    "assignments": [
+      {
+        "target": 0,
+        "candidate": 0,
+        "frequency_error": 0.05390000000000006
+      },
+      {
+        "target": 1,
+        "candidate": 1,
+        "frequency_error": 0.08329999999999993
+      },
+      {
+        "target": 2,
+        "candidate": 2,
+        "frequency_error": 0.24009999999999998
+      },
+      {
+        "target": 3,
+        "candidate": 3,
+        "frequency_error": 0.13720000000000088
+      }
+    ],
+    "spectrum_mse": 1.4637893620176696,
+    "spectrum_rmse": 1.2098716303879804
+  },
+  "timing_seconds": {
+    "seed_wall": 1166.4379488760023
+  },
+  "selection": "Minimum peak assignment loss; MSE and recall are analysis only",
+  "fine_grid_check": {
+    "metrics": {
+      "objective": 0.13928236822979906,
+      "objective_type": "peaks",
+      "peak_frequency_loss": 0.10599999999999983,
+      "peak_height_loss": 0.03318747781153547,
+      "peak_width_loss": 9.48904182637838e-05,
+      "missing_peak_penalty": 0.0,
+      "extra_peak_penalty": 0.0,
+      "target_peak_count": 4,
+      "candidate_peak_count": 4,
+      "unmatched_target_peaks": 0,
+      "unmatched_candidate_peaks": 0,
+      "matched_peaks_within_tolerance": 0,
+      "peak_recall": 0.0,
+      "peak_precision": 0.0,
+      "mean_assigned_frequency_error": 0.1298499999999998,
+      "target_peaks": [
+        {
+          "frequency": 3.058375,
+          "height": 7.536476207509256,
+          "width": 0.020008152380805555,
+          "prominence": 7.531307696333897,
+          "endpoint": false
+        },
+        {
+          "frequency": 3.8190999999999997,
+          "height": 7.420618487020948,
+          "width": 0.02001273369493406,
+          "prominence": 7.412327498186287,
+          "endpoint": false
+        },
+        {
+          "frequency": 4.4071,
+          "height": 6.134920077227314,
+          "width": 0.019879425478536383,
+          "prominence": 6.095962566471455,
+          "endpoint": false
+        },
+        {
+          "frequency": 4.70355,
+          "height": 11.345756937315494,
+          "width": 0.02005423790336458,
+          "prominence": 11.345756937315494,
+          "endpoint": false
+        }
+      ],
+      "candidate_peaks": [
+        {
+          "frequency": 3.1134999999999997,
+          "height": 4.1885658872991165,
+          "width": 0.020010872058656926,
+          "prominence": 4.182764161948943,
+          "endpoint": false
+        },
+        {
+          "frequency": 3.734575,
+          "height": 6.757408980800541,
+          "width": 0.020003934654749145,
+          "prominence": 6.751578004856454,
+          "endpoint": false
+        },
+        {
+          "frequency": 4.165775,
+          "height": 2.7492879185032533,
+          "width": 0.019996594035172066,
+          "prominence": 2.7399450649541373,
+          "endpoint": false
+        },
+        {
+          "frequency": 4.841975,
+          "height": 11.21176779022545,
+          "width": 0.020031050678283258,
+          "prominence": 11.21176779022545,
+          "endpoint": false
+        }
+      ],
+      "assignments": [
+        {
+          "target": 0,
+          "candidate": 0,
+          "frequency_error": 0.05512499999999987
+        },
+        {
+          "target": 1,
+          "candidate": 1,
+          "frequency_error": 0.08452499999999974
+        },
+        {
+          "target": 2,
+          "candidate": 2,
+          "frequency_error": 0.2413249999999998
+        },
+        {
+          "target": 3,
+          "candidate": 3,
+          "frequency_error": 0.1384249999999998
+        }
+      ],
+      "spectrum_mse": 1.4648819045619015,
+      "spectrum_rmse": 1.2103230579320141
+    },
+    "seconds": 0.7556401840411127,
+    "selection": "analysis only"
+  }
+}

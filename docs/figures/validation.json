@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "grid_sites": 441,
+  "configuration_counts": {
+    "10": "69180774489220679208",
+    "20": "20545452073795523456710297564046190",
+    "30": "29595591605740730290851387608094566206004252016"
+  },
+  "rotations": [
+    {
+      "angle_degrees": 90,
+      "maximum_absolute_spectrum_error": 4.860112312599085e-12,
+      "rmse": 5.467376167850757e-13,
+      "forward_seconds": 0.08339084900217131,
+      "grid_feasible": true
+    },
+    {
+      "angle_degrees": 180,
+      "maximum_absolute_spectrum_error": 2.0117241206207837e-12,
+      "rmse": 1.4175516138443572e-13,
+      "forward_seconds": 0.08724538900423795,
+      "grid_feasible": true
+    },
+    {
+      "angle_degrees": 270,
+      "maximum_absolute_spectrum_error": 2.6982860390489805e-12,
+      "rmse": 2.8945957891715935e-13,
+      "forward_seconds": 0.08584037597756833,
+      "grid_feasible": true
+    }
+  ],
+  "selected_peak_loss": 0.057648389513708244,
+  "matched_target_peaks": 4,
+  "target_peak_count": 5,
+  "source_run": "outputs/fastmap_freq5_starts10_halfswap_pool1024_20261201/seed_44",
+  "verification_seconds": 1.0712090349989012,
+  "generation_seconds": 3.6191906619933434,
+  "presentation": {
+    "data_colors": [
+      "#0072B2",
+      "#E87722"
+    ],
+    "axes_color": "black",
+    "label_color": "black",
+    "tick_color": "black",
+    "plot_titles": false,
+    "all_axes_labeled": true
+  }
+}

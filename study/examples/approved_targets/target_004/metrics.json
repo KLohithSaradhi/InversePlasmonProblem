@@ -1,0 +1,219 @@
+{
+  "source_run": "outputs/approved_targets_20261202_pool4096_e2000/target_004",
+  "target_id": 4,
+  "seed": 43,
+  "evaluations": 2000,
+  "best_evaluation": 1322,
+  "initial_peak_loss": 1.375,
+  "metrics": {
+    "loss": 0.27788262649720696,
+    "objective": 0.27788262649720696,
+    "objective_type": "peaks",
+    "peak_frequency_loss": 0.21200000000000016,
+    "peak_height_loss": 0.06509977819748076,
+    "peak_width_loss": 0.0007828482997260359,
+    "missing_peak_penalty": 0.0,
+    "extra_peak_penalty": 0.0,
+    "target_peak_count": 4,
+    "candidate_peak_count": 4,
+    "unmatched_target_peaks": 0,
+    "unmatched_candidate_peaks": 0,
+    "matched_peaks_within_tolerance": 0,
+    "peak_recall": 0.0,
+    "peak_precision": 0.0,
+    "mean_assigned_frequency_error": 0.2597000000000002,
+    "target_peaks": [
+      {
+        "frequency": 0.1539,
+        "height": 0.0032139328073077585,
+        "width": 0.018285676132846596,
+        "prominence": 0.003209826704859938,
+        "endpoint": false
+      },
+      {
+        "frequency": 1.8297000000000003,
+        "height": 0.0028309285287429755,
+        "width": 0.020630469257742146,
+        "prominence": 0.0028125877108001575,
+        "endpoint": false
+      },
+      {
+        "frequency": 3.0155,
+        "height": 0.002041767750264733,
+        "width": 0.019682124553562108,
+        "prominence": 0.0020113133691673475,
+        "endpoint": false
+      },
+      {
+        "frequency": 4.1572,
+        "height": 0.019638050179399465,
+        "width": 0.021081403668339327,
+        "prominence": 0.019638050179399465,
+        "endpoint": false
+      }
+    ],
+    "candidate_peaks": [
+      {
+        "frequency": 0.7762000000000001,
+        "height": 0.00647229157573485,
+        "width": 0.01769146033326152,
+        "prominence": 0.00647229157573485,
+        "endpoint": false
+      },
+      {
+        "frequency": 1.7660000000000002,
+        "height": 0.006164737679361877,
+        "width": 0.020671668399317777,
+        "prominence": 0.00615709600132178,
+        "endpoint": false
+      },
+      {
+        "frequency": 3.2359999999999998,
+        "height": 0.002905742085731312,
+        "width": 0.01972801889126874,
+        "prominence": 0.0028906927719440606,
+        "endpoint": false
+      },
+      {
+        "frequency": 4.2895,
+        "height": 0.0015255382157139895,
+        "width": 0.020537245374195656,
+        "prominence": 0.0014905336575579498,
+        "endpoint": false
+      }
+    ],
+    "assignments": [
+      {
+        "target": 0,
+        "candidate": 0,
+        "frequency_error": 0.6223000000000001
+      },
+      {
+        "target": 1,
+        "candidate": 1,
+        "frequency_error": 0.06370000000000009
+      },
+      {
+        "target": 2,
+        "candidate": 2,
+        "frequency_error": 0.22049999999999992
+      },
+      {
+        "target": 3,
+        "candidate": 3,
+        "frequency_error": 0.13230000000000075
+      }
+    ],
+    "spectrum_mse": 1.6517067968485244e-06,
+    "spectrum_rmse": 0.0012851874559178223
+  },
+  "timing_seconds": {
+    "seed_wall": 998.5537378659938
+  },
+  "selection": "Minimum peak assignment loss; MSE and recall are analysis only",
+  "fine_grid_check": {
+    "metrics": {
+      "objective": 0.27681663851720867,
+      "objective_type": "peaks",
+      "peak_frequency_loss": 0.21024999999999996,
+      "peak_height_loss": 0.06511548413998297,
+      "peak_width_loss": 0.0014511543772256805,
+      "missing_peak_penalty": 0.0,
+      "extra_peak_penalty": 0.0,
+      "target_peak_count": 4,
+      "candidate_peak_count": 4,
+      "unmatched_target_peaks": 0,
+      "unmatched_candidate_peaks": 0,
+      "matched_peaks_within_tolerance": 0,
+      "peak_recall": 0.0,
+      "peak_precision": 0.0,
+      "mean_assigned_frequency_error": 0.25755625,
+      "target_peaks": [
+        {
+          "frequency": 0.1539,
+          "height": 0.0032139328073077585,
+          "width": 0.018056019466841045,
+          "prominence": 0.003209826704859938,
+          "endpoint": false
+        },
+        {
+          "frequency": 1.8272500000000003,
+          "height": 0.002969249012770077,
+          "width": 0.019158481051533727,
+          "prominence": 0.002950908315756204,
+          "endpoint": false
+        },
+        {
+          "frequency": 3.0167249999999997,
+          "height": 0.0020961240202556418,
+          "width": 0.018659782395179292,
+          "prominence": 0.0020656696391582563,
+          "endpoint": false
+        },
+        {
+          "frequency": 4.15965,
+          "height": 0.020579728402978732,
+          "width": 0.019660296491864848,
+          "prominence": 0.020579728402978732,
+          "endpoint": false
+        }
+      ],
+      "candidate_peaks": [
+        {
+          "frequency": 0.7762000000000001,
+          "height": 0.00647229157573485,
+          "width": 0.0172151524656452,
+          "prominence": 0.006464665630634641,
+          "endpoint": false
+        },
+        {
+          "frequency": 1.7684500000000003,
+          "height": 0.0065683292426273795,
+          "width": 0.018872933297478856,
+          "prominence": 0.0065683292426273795,
+          "endpoint": false
+        },
+        {
+          "frequency": 3.23845,
+          "height": 0.00305860256920902,
+          "width": 0.01819823301635015,
+          "prominence": 0.003043572790855846,
+          "endpoint": false
+        },
+        {
+          "frequency": 4.28705,
+          "height": 0.0015984663816301287,
+          "width": 0.019072788630665194,
+          "prominence": 0.001563461823474089,
+          "endpoint": false
+        }
+      ],
+      "assignments": [
+        {
+          "target": 0,
+          "candidate": 0,
+          "frequency_error": 0.6223000000000001
+        },
+        {
+          "target": 1,
+          "candidate": 1,
+          "frequency_error": 0.05879999999999996
+        },
+        {
+          "target": 2,
+          "candidate": 2,
+          "frequency_error": 0.22172500000000017
+        },
+        {
+          "target": 3,
+          "candidate": 3,
+          "frequency_error": 0.12739999999999974
+        }
+      ],
+      "spectrum_mse": 1.6531550838532484e-06,
+      "spectrum_rmse": 0.0012857507860597436
+    },
+    "seconds": 0.6929261430050246,
+    "selection": "analysis only"
+  }
+}

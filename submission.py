@@ -16,9 +16,9 @@ def files(root):
     paths=[p for p in root.glob('*.py') if p.name!='inverse.py']
     paths += [root/name for name in ['README.md','requirements.txt','pyproject.toml','.gitignore']]
     paths += list(root.joinpath('study').glob('*.py'))
-    for directory in ['configs','docs','notebooks','tests','study/configs','study/notebooks']:
+    for directory in ['configs','docs','notebooks','tests','study/configs','study/notebooks','study/examples']:
         paths += [p for p in (root/directory).rglob('*')
-                  if p.is_file() and p.suffix in ('.py','.json','.md','.ipynb')
+                  if p.is_file() and p.suffix in ('.py','.json','.md','.ipynb','.png','.svg','.npz')
                   and p.name not in LEGACY_TESTS and '__pycache__' not in p.parts]
     return sorted(set(paths))
 
@@ -33,7 +33,7 @@ def build(output):
     with zipfile.ZipFile(output,'x',compression=zipfile.ZIP_DEFLATED) as archive:
         for path in paths:archive.write(path,str(path.relative_to(root)))
         archive.writestr('SUBMISSION_MANIFEST.json',json.dumps(dict(files=manifest,
-            examples='Selection deferred by repository owner; no historical outputs included.',
+            examples='Compact saved README example in study/examples/readme_run; historical raw outputs excluded.',
             legacy_coordinator_tests_excluded=sorted(LEGACY_TESTS)),indent=2)+'\n')
     return output
 
