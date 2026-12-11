@@ -6,6 +6,58 @@ This project searches discrete electron configurations using FastMap-guided
 black-box optimization. A forward model maps positions to a FirstEELS spectrum;
 the inverse task searches for a layout whose spectral peaks match a target.
 
+## Course project and goal
+
+This repository is the **CSCI 596: Scientific Computing and Visualization**
+final project under the **Programming** option. It combines numerical linear
+algebra, scientific computing, black-box optimization, dimensionality reduction
+and visualization in an inverse-design problem.
+
+The main goal is to determine whether a computational search can recover a
+discrete electron layout whose FirstEELS spectrum reproduces the important peaks
+of a given target spectrum. Because multiple layouts can produce the same or
+nearly the same response, success means finding a **spectrally equivalent**
+layout—not necessarily recovering the target coordinates.
+
+### Specific objectives
+
+1. Implement and validate the forward map from electron coordinates to a
+   frequency-dependent FirstEELS spectrum.
+2. Formulate the inverse problem as a finite search over collision-free electron
+   layouts on a bounded grid.
+3. Reduce expensive forward evaluations by using inexpensive spectral
+   descriptors and FastMap-guided candidate selection.
+4. Measure reconstruction quality using peak assignment loss, strict peak
+   recall and full-spectrum error.
+5. Visualize the target and achieved layouts, their spectra and optimization
+   progress, while retaining enough configuration and provenance to reproduce
+   each reported result.
+
+### Expected outcome
+
+The working hypothesis is that the search can align the dominant target peak
+locations and approximate their shapes within a fixed evaluation budget, even
+when the recovered layout differs from the target. The experiments below test
+that hypothesis and also expose its limits: exact amplitudes are difficult to
+match, performance varies across targets and the inverse map is non-unique.
+
+## Quick start
+
+Python **3.10 or newer** on Linux or WSL is recommended. From the repository
+root, install the dependencies and run the small end-to-end validation example:
+
+```bash
+python -m pip install -r requirements.txt
+python main.py validate configs/smoke_fastmap.json
+python main.py optimize configs/smoke_fastmap.json --output outputs/demo
+python main.py plot outputs/demo
+```
+
+The smoke configuration uses three electrons and only eight unique objective
+evaluations. It verifies the workflow; it is not an optimization benchmark.
+See the [usage guide](docs/USAGE.md) for forward calculations, full experiments,
+resume behavior, studies and output files.
+
 ## From electron positions to a spectrum
 
 The example below places **10 electrons** in a unit square on a grid with spacing
@@ -166,6 +218,30 @@ Each figure shows the target and achieved positions, their spectra, and peak los
 
 <!-- APPROVED_TARGET_RUNS_END -->
 
+## Current conclusions and limitations
+
+- **The proof of concept works, but not uniformly.** The selected 1,000-evaluation
+  example matched four of five target peaks within a frequency tolerance of 0.02,
+  while the broader approved-target runs were less consistent.
+- **A good spectrum does not imply the original geometry.** Rotations preserve
+  the response, and the continuous-position example shows that genuinely
+  different internal geometries can also be nearly indistinguishable over a
+  limited frequency band.
+- **The discrete model restricts the answer.** Candidate coordinates lie on a
+  bounded grid, so grid spacing trades search-space size against geometric
+  resolution.
+- **The selection metric emphasizes peaks.** Peak frequency, height and width
+  guide the reported FastMap run. Full-spectrum MSE is diagnostic and does not
+  select candidates, so improvements in the objective need not improve every
+  point of the spectrum.
+- **The physics uses model units.** The current Hamiltonian and Coulomb formulas
+  omit calibration factors needed for direct SI-unit predictions. The reported
+  results should be interpreted as a computational inverse-design study.
+- **The evidence is not yet a statistical benchmark.** The highlighted run is a
+  reproducible example, not an average over many seeds. More targets, repeated
+  seeds and matched-budget baselines are needed before making general performance
+  claims.
+
 ## What's Next
 
 1. **Compare with ML surrogates.** Benchmark the current search against machine-learning surrogate models under matched evaluation budgets.
@@ -197,7 +273,7 @@ python main.py plot outputs/readme_run
 | Location | Purpose |
 | --- | --- |
 | `main.py`, `execution.py` | Shared entry point and experiment runner |
-| `forward.py`, `paired_response.py`, `problem.py` | Physics and layout constraints |
+| `forward.py`, `problem.py`, `problems/plasmon/` | Physics, paired response and layout constraints |
 | `fastmap.py`, `optimizer.py`, `mutations.py` | Embedding, search and candidate creation |
 | `objectives.py`, `distances.py`, `descriptors.py` | Peak scoring and distance representations |
 | `configs/` | Optimization inputs |
